@@ -1483,6 +1483,136 @@
       return card;
     }
 
+    // 建置「發文文案＋Hashtag」卡片 DOM（與單獨口說稿樣式一致，支援一鍵複製）
+    function createCaptionCardElement(captionText) {
+      const card = document.createElement('div');
+      card.className = 'caption-inline-card my-4 rounded-2xl border border-borderSoft bg-white shadow-sm overflow-hidden';
+
+      const header = document.createElement('div');
+      header.className = 'px-3.5 py-2.5 bg-milkTea/45 border-b border-borderSoft flex items-center justify-between gap-2';
+
+      const titleWrap = document.createElement('div');
+      titleWrap.className = 'flex items-center gap-1.5 min-w-0';
+      titleWrap.innerHTML = '<span class="text-sm">✍️</span><span class="text-xs font-bold text-coffee truncate">發文文案＋Hashtag</span>';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'shrink-0 px-3 py-1.5 rounded-xl bg-latte text-white text-[11px] font-bold shadow-sm active:scale-95 transition';
+      copyBtn.textContent = '📋 一鍵複製文案';
+      copyBtn.addEventListener('click', () => copyTextToClipboard(captionText));
+
+      header.appendChild(titleWrap);
+      header.appendChild(copyBtn);
+
+      const body = document.createElement('div');
+      body.className = 'p-3.5 text-sm leading-relaxed text-coffee whitespace-pre-wrap select-all';
+      body.textContent = captionText;
+
+      card.appendChild(header);
+      card.appendChild(body);
+      return card;
+    }
+
+    // 將 DOM 節點轉為適合 IG 直接貼上的純文字（保留段落空行與條列符號）
+    function extractFormattedTextFromNodes(nodes) {
+      const blocks = [];
+      nodes.forEach((node) => {
+        const tag = node.tagName;
+        if (tag === 'UL') {
+          const items = Array.from(node.querySelectorAll('li'))
+            .map((li) => (li.textContent || '').trim())
+            .filter(Boolean)
+            .map((t) => `• ${t}`);
+          if (items.length) blocks.push(items.join('\n'));
+        } else if (tag === 'OL') {
+          const items = Array.from(node.querySelectorAll('li'))
+            .map((li) => (li.textContent || '').trim())
+            .filter(Boolean)
+            .map((t, i) => `${i + 1}. ${t}`);
+          if (items.length) blocks.push(items.join('\n'));
+        } else if (tag === 'BLOCKQUOTE') {
+          const innerBlocks = extractFormattedTextFromNodes(Array.from(node.children));
+          if (innerBlocks) {
+            blocks.push(innerBlocks);
+          } else {
+            const txt = (node.textContent || '').trim();
+            if (txt) blocks.push(txt);
+          }
+        } else {
+          const txt = (node.textContent || '').trim();
+          if (txt) blocks.push(txt);
+        }
+      });
+      return blocks.join('\n\n').trim();
+    }
+
+    // 擷取「發文文案＋Hashtag」並以質感卡片原地取代
+    function extractAndRenderCaption(containerEl) {
+      if (!containerEl) return;
+
+      const isCaptionHeadingText = (txt) =>
+        /^(?:[\d\.\-、]*\s*)?(?:✍️\s*)?(?:IG\s*)?(?:發文文案|貼文文案)(?:\s*[＋+]\s*hashtags?|\s*與\s*hashtags?)?(?:（[^）]*）|\([^)]*\))?[:：]?$/i.test(
+          txt
+        );
+
+      let matchedHeadingEl = null;
+      const headings = Array.from(containerEl.querySelectorAll('h1, h2, h3, h4, p, strong'));
+      for (const el of headings) {
+        if (el.closest('.caption-inline-card') || el.closest('.voiceover-inline-card')) continue;
+        const text = (el.textContent || '').trim();
+        if (isCaptionHeadingText(text)) {
+          matchedHeadingEl =
+            el.tagName === 'STRONG' && el.parentElement && el.parentElement.tagName === 'P' && el.parentElement.textContent.trim() === text
+              ? el.parentElement
+              : el;
+          break;
+        }
+      }
+
+      if (!matchedHeadingEl || !matchedHeadingEl.parentNode) return;
+
+      const nodesToRemove = [];
+      const contentNodes = [];
+      let sibling = matchedHeadingEl.nextElementSibling;
+      while (sibling) {
+        const tag = sibling.tagName;
+        const sibText = (sibling.textContent || '').trim();
+
+        // 若緊接著出現重複的「發文文案」標題，一併移除並繼續收集正文
+        if (isCaptionHeadingText(sibText)) {
+          nodesToRemove.push(sibling);
+          sibling = sibling.nextElementSibling;
+          continue;
+        }
+
+        // 遇到下一個段落標題、分隔線、表格或卡片時停止收集
+        if (
+          /^H[1-4]$/.test(tag) ||
+          tag === 'HR' ||
+          sibling.classList.contains('table-scroll') ||
+          sibling.classList.contains('voiceover-inline-card') ||
+          sibling.classList.contains('caption-inline-card')
+        ) {
+          break;
+        }
+        if (tag === 'P' && /^(?:\d+[\.\)、]|[一二三四五六七八]+[\.\)、])/.test(sibText) && sibling.querySelector('strong')) {
+          break;
+        }
+
+        nodesToRemove.push(sibling);
+        contentNodes.push(sibling);
+        sibling = sibling.nextElementSibling;
+      }
+
+      const captionText = extractFormattedTextFromNodes(contentNodes);
+      if (!captionText) return;
+
+      const cardEl = createCaptionCardElement(captionText);
+      matchedHeadingEl.parentNode.insertBefore(cardEl, matchedHeadingEl);
+      matchedHeadingEl.remove();
+      nodesToRemove.forEach((n) => n.remove());
+    }
+
     // 擷取口說稿並直接以「單獨口說稿卡片」原地取代原本的純文字「純口說稿」區塊
     function extractAndRenderVoiceover(cleanText, containerEl) {
       if (!containerEl) return;
@@ -1608,7 +1738,8 @@
         if (copyResultBtn) copyResultBtn.classList.add('hidden');
       } else {
         extractAndRenderVoiceover(cleanText, resultContent);
-        // Reels 僅保留「單獨口說稿」的一鍵複製鍵；寫脆文或兩個都要時才顯示全文複製鍵
+        extractAndRenderCaption(resultContent);
+        // Reels 僅保留「單獨口說稿」與「發文文案」的一鍵複製鍵；寫脆文或兩個都要時才顯示全文複製鍵
         if (copyResultBtn) {
           copyResultBtn.classList.toggle('hidden', state.platform === 'Reels 腳本');
         }
