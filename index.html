@@ -511,21 +511,6 @@
         <div id="resultContent" class="p-4 md-output"></div>
       </section>
 
-      <!-- 單獨口說稿專區（產出 Reels 腳本時自動顯示，方便提詞機一鍵複製） -->
-      <section id="voiceoverCard" class="hidden bg-white rounded-3xl border border-borderSoft shadow-soft overflow-hidden">
-        <div class="px-4 py-3 bg-milkTea/45 border-b border-borderSoft flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-sm">🎙️</span>
-            <span class="text-xs font-bold text-coffee truncate">單獨口說稿（提詞機專用）</span>
-          </div>
-          <button id="copyVoiceoverBtn" type="button"
-            class="shrink-0 px-3 py-1.5 rounded-xl bg-latte text-white text-[11px] font-bold shadow-sm active:scale-95 transition">
-            📋 一鍵複製口說稿
-          </button>
-        </div>
-        <div id="voiceoverContent" class="p-4 text-sm leading-relaxed text-coffee whitespace-pre-wrap select-all"></div>
-      </section>
-
       <!-- 動態問答卡片：平時隱藏，只有當 AI 提出問題時才出現，AI 問幾題就長幾個欄位 -->
       <section id="dynamicQuestionsCard" class="hidden bg-white rounded-3xl border-2 border-latte/50 shadow-soft p-4 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
@@ -840,7 +825,7 @@
       platform: '兩個都要',
       category: '美食',
       isSponsor: false,
-      uploadedFiles: [], // { id, name, type, mimeType, size, dataBase64?, textContent?, previewUrl? }
+      uploadedFiles: [], // { id, name, kind, mimeType, size, dataBase64?, textContent?, previewUrl? }
       conversationHistory: [], // Gemini contents array
       stage1Summary: '',
       stage2Summary: '',
@@ -1304,7 +1289,7 @@
     }
 
     // =========================================================================
-    // 7. 結果呈現：開頭備選「✨ 選這版」按鈕、單獨口說稿、動態一題一欄
+    // 7. 結果呈現：開頭備選「✨ 選這版」按鈕、單獨口說稿原地替換、動態一題一欄
     // =========================================================================
     function extractQuestionsFromResponse(rawText) {
       const regex = /<QUESTIONS>\s*([\s\S]*?)\s*<\/QUESTIONS>/i;
@@ -1374,93 +1359,165 @@
             <textarea id="dynQ_${idx}" rows="2"
               placeholder="輸入第 ${idx + 1} 題的真實體驗或想法..."
               class="dyn-q-input w-full rounded-xl bg-white border border-borderSoft px-3 py-2 text-sm text-coffee placeholder:text-mocha/45 focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition resize-none"></textarea>
-          </div>
-        `
+          </div>`
           )
           .join('');
       }
 
       if (qCard) {
         qCard.classList.remove('hidden');
-        setTimeout(() => {
-          qCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 150);
+        qCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
 
-    // 為「另外 3 個開頭鉤子備選」自動加上「✨ 選這版」按鈕，點擊即用該開頭重寫 Reels 腳本
+    // 為「另外 3 個開頭鉤子備選」自動掛載「✨ 選這版」按鈕
     function attachHookSelectButtons(containerEl) {
       if (!containerEl) return;
-      const headings = Array.from(containerEl.querySelectorAll('h1, h2, h3, h4, p, strong'));
-      let targetList = null;
 
+      const headings = Array.from(containerEl.querySelectorAll('h1, h2, h3, h4, p, strong'));
+      let hookHeading = null;
       for (const el of headings) {
         const text = (el.textContent || '').trim();
-        if (/(開頭鉤子備選|開頭備選|鉤子備選|開頭.*備選)/.test(text) && text.length < 40) {
-          let sibling = el.tagName === 'STRONG' && el.parentElement ? el.parentElement.nextElementSibling : el.nextElementSibling;
-          while (sibling) {
-            if (sibling.tagName === 'OL' || sibling.tagName === 'UL') {
-              targetList = sibling;
-              break;
-            }
-            if (/^H[1-4]$/.test(sibling.tagName)) break;
-            sibling = sibling.nextElementSibling;
-          }
-          if (targetList) break;
+        if (/(開頭鉤子備選|開頭備選|鉤子備選)/.test(text) && text.length < 40) {
+          hookHeading =
+            el.tagName === 'STRONG' && el.parentElement && el.parentElement.tagName === 'P'
+              ? el.parentElement
+              : el;
+          break;
         }
       }
+      if (!hookHeading) return;
 
-      if (!targetList) return;
-      const items = Array.from(targetList.querySelectorAll(':scope > li'));
-      items.forEach((li, idx) => {
-        if (li.querySelector('.select-hook-btn')) return;
-        const hookText = (li.textContent || '').trim();
-        if (!hookText) return;
-
-        const btnWrap = document.createElement('div');
-        btnWrap.className = 'mt-1.5 mb-1';
+      const createSelectBtn = (hookText) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className =
-          'select-hook-btn inline-flex items-center gap-1 px-3 py-1 rounded-full bg-latte/15 border border-latte/40 text-[11px] font-bold text-latteDark hover:bg-latte hover:text-white active:scale-95 transition';
+          'mt-1.5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-latte text-white text-[11px] font-bold shadow-sm active:scale-95 transition';
         btn.textContent = '✨ 選這版';
         btn.addEventListener('click', () => {
-          const isBoth = state.platform === '兩個都要';
-          const prompt = isBoth
-            ? `我要選擇第 ${idx + 1} 個開頭鉤子備選：「${hookText}」。請直接用這個開頭重新撰寫完整的「Reels 腳本」（包含更新後的企劃卡開頭、完整分鏡腳本表、「### 純口說稿」、拍攝清單、發文文案＋hashtag 與「### 另外 3 個開頭鉤子備選」），並且務必完整保留原本的「Threads 脆文（3 個版本與串文）」、品牌需求對照表與待確認清單，完整輸出一份，不要把脆文刪掉！標題不要寫模組 A 或模組 B，直接寫「Reels 腳本」與「Threads 脆文」。`
-            : `我要選擇第 ${idx + 1} 個開頭鉤子備選：「${hookText}」。請直接用這個開頭重新撰寫完整的「Reels 腳本」（包含更新後的企劃卡開頭、完整分鏡腳本表、「### 純口說稿」、拍攝清單、發文文案＋hashtag 與「### 另外 3 個開頭鉤子備選」），確保整段節奏順暢且符合我的口語風格！標題不要寫模組 A，直接寫「Reels 腳本」。`;
-          sendConversationTurn(
-            prompt,
-            isBoth
-              ? `✨ 正在用「備選 ${idx + 1}」重寫 Reels 腳本並完整保留 Threads 脆文...`
-              : `✨ 正在用「備選 ${idx + 1}」重新撰寫 Reels 腳本與口說稿...`
-          );
+          const cleanHook = hookText.replace(/✨\s*選這版/g, '').trim();
+          const keepThreadsNote =
+            state.platform === '兩個都要'
+              ? '【重要】因為本次選擇「兩個都要」，請完整保留原本的「Threads 脆文（3 個版本與串文）」內容與待確認清單，不要刪除或省略脆文！'
+              : '';
+          const prompt = `我決定選擇這個備選開頭來寫 Reels 腳本：\n「${cleanHook}」\n\n請直接以這個開頭重新撰寫完整版 Reels 腳本（包含企劃卡、完整分鏡腳本表、### 純口說稿、拍攝清單、發文文案＋hashtag、自我檢查，以及新的 ### 另外 3 個開頭鉤子備選）。${keepThreadsNote}`;
+          sendConversationTurn(prompt, '✨ 正在用你選擇的開頭重新撰寫完整腳本...');
         });
-        btnWrap.appendChild(btn);
-        li.appendChild(btnWrap);
-      });
+        return btn;
+      };
+
+      let sibling = hookHeading.nextElementSibling;
+      while (sibling) {
+        const tag = sibling.tagName;
+        if (/^H[1-4]$/.test(tag) || tag === 'HR') break;
+
+        if (tag === 'OL' || tag === 'UL') {
+          const items = sibling.querySelectorAll('li');
+          items.forEach((li) => {
+            if (li.querySelector('.hook-select-wrap')) return;
+            const hookText = (li.textContent || '').trim();
+            if (!hookText) return;
+            const wrap = document.createElement('div');
+            wrap.className = 'hook-select-wrap';
+            wrap.appendChild(createSelectBtn(hookText));
+            li.appendChild(wrap);
+          });
+          break;
+        } else if (tag === 'P') {
+          const pText = (sibling.textContent || '').trim();
+          if (/^[1-3][\.、\)]\s*/.test(pText) && !sibling.querySelector('.hook-select-wrap')) {
+            const wrap = document.createElement('div');
+            wrap.className = 'hook-select-wrap';
+            wrap.appendChild(createSelectBtn(pText));
+            sibling.appendChild(wrap);
+          }
+        }
+        sibling = sibling.nextElementSibling;
+      }
     }
 
-    // 擷取並顯示「單獨口說稿（提詞機專用）」卡片
+    // 建置「單獨口說稿（提詞機專用）」卡片 DOM（原地取代原本的純口說稿段落）
+    function createVoiceoverCardElement(voiceoverText) {
+      const card = document.createElement('div');
+      card.className = 'voiceover-inline-card my-4 rounded-2xl border border-borderSoft bg-white shadow-sm overflow-hidden';
+
+      const header = document.createElement('div');
+      header.className = 'px-3.5 py-2.5 bg-milkTea/45 border-b border-borderSoft flex items-center justify-between gap-2';
+
+      const titleWrap = document.createElement('div');
+      titleWrap.className = 'flex items-center gap-1.5 min-w-0';
+      titleWrap.innerHTML = '<span class="text-sm">🎙️</span><span class="text-xs font-bold text-coffee truncate">單獨口說稿（提詞機專用）</span>';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'shrink-0 px-3 py-1.5 rounded-xl bg-latte text-white text-[11px] font-bold shadow-sm active:scale-95 transition';
+      copyBtn.textContent = '📋 一鍵複製口說稿';
+      copyBtn.addEventListener('click', () => copyTextToClipboard(voiceoverText));
+
+      header.appendChild(titleWrap);
+      header.appendChild(copyBtn);
+
+      const body = document.createElement('div');
+      body.className = 'p-3.5 text-sm leading-relaxed text-coffee whitespace-pre-wrap select-all';
+      body.textContent = voiceoverText;
+
+      card.appendChild(header);
+      card.appendChild(body);
+      return card;
+    }
+
+    // 擷取口說稿並直接以「單獨口說稿卡片」原地取代原本的純文字「純口說稿」區塊
     function extractAndRenderVoiceover(cleanText, containerEl) {
-      const voiceoverCard = document.getElementById('voiceoverCard');
-      const voiceoverContent = document.getElementById('voiceoverContent');
-      if (!voiceoverCard || !voiceoverContent) return;
+      if (!containerEl) return;
 
       let voiceoverText = '';
+      let matchedHeadingEl = null;
+      const nodesToRemove = [];
 
-      // 優先從 AI 輸出的「### 純口說稿」段落擷取
-      const sectionRegex = /(?:^|\n)#{1,4}\s*(?:[\d\.\-、]*\s*)?(?:🎙️\s*)?(?:純口說稿|單獨口說稿|完整口說稿)[^\n]*\n([\s\S]*?)(?=\n#{1,4}\s|\n\*\*[\d一二三四五六七八]+[\.\)、]|\n---|$)/;
-      const secMatch = (cleanText || '').match(sectionRegex);
-      if (secMatch && secMatch[1]) {
-        voiceoverText = secMatch[1]
-          .replace(/^>\s?/gm, '')
-          .replace(/\*\*/g, '')
-          .trim();
+      // 1. 優先尋找渲染後的「純口說稿／單獨口說稿／完整口說稿」標題，原地替換成卡片
+      const headings = Array.from(containerEl.querySelectorAll('h1, h2, h3, h4, p, strong'));
+      for (const el of headings) {
+        const text = (el.textContent || '').trim();
+        if (/^(?:[\d\.\-、]*\s*)?(?:🎙️\s*)?(?:純口說稿|單獨口說稿|完整口說稿)(?:（[^）]*）|\([^)]*\))?[:：]?$/.test(text)) {
+          matchedHeadingEl =
+            el.tagName === 'STRONG' && el.parentElement && el.parentElement.tagName === 'P' && el.parentElement.textContent.trim() === text
+              ? el.parentElement
+              : el;
+          break;
+        }
       }
 
-      // 備援：若 AI 未單獨給段落，自動從分鏡腳本表的「口播」欄位串接純口語文字
-      if (!voiceoverText && containerEl) {
+      if (matchedHeadingEl && matchedHeadingEl.parentNode) {
+        const collectedTexts = [];
+        let sibling = matchedHeadingEl.nextElementSibling;
+        while (sibling) {
+          const tag = sibling.tagName;
+          const sibText = (sibling.textContent || '').trim();
+          // 遇到下一個段落標題、分隔線或編號標題時停止收集
+          if (/^H[1-4]$/.test(tag) || tag === 'HR') break;
+          if (tag === 'P' && /^(?:\d+[\.\)、]|[一二三四五六七八]+[\.\)、])/.test(sibText) && sibling.querySelector('strong')) break;
+          nodesToRemove.push(sibling);
+          if (sibText) collectedTexts.push(sibText);
+          sibling = sibling.nextElementSibling;
+        }
+        voiceoverText = collectedTexts.join('\n').trim();
+      }
+
+      // 2. 若 DOM 段落未抓到文字，改用 Regex 從原始 Markdown 擷取
+      if (!voiceoverText) {
+        const sectionRegex = /(?:^|\n)#{1,4}\s*(?:[\d\.\-、]*\s*)?(?:🎙️\s*)?(?:純口說稿|單獨口說稿|完整口說稿)[^\n]*\n([\s\S]*?)(?=\n#{1,4}\s|\n\*\*[\d一二三四五六七八]+[\.\)、]|\n---|$)/;
+        const secMatch = (cleanText || '').match(sectionRegex);
+        if (secMatch && secMatch[1]) {
+          voiceoverText = secMatch[1]
+            .replace(/^>\s?/gm, '')
+            .replace(/\*\*/g, '')
+            .trim();
+        }
+      }
+
+      // 3. 備援：若 AI 未單獨寫純口說稿段落，自動從分鏡腳本表的「口播」欄位串接並插在分鏡表正下方
+      let fallbackTableWrapper = null;
+      if (!voiceoverText) {
         const tables = containerEl.querySelectorAll('table');
         for (const table of tables) {
           const headers = Array.from(table.querySelectorAll('thead th, tr:first-child th, tr:first-child td')).map((th) =>
@@ -1477,6 +1534,7 @@
               .filter((line) => line && !/^[\-—無]+$/.test(line));
             if (lines.length > 0) {
               voiceoverText = lines.join('\n');
+              fallbackTableWrapper = table.closest('.table-scroll') || table;
               break;
             }
           }
@@ -1484,12 +1542,17 @@
       }
 
       state.lastVoiceoverText = voiceoverText;
-      if (voiceoverText) {
-        voiceoverContent.textContent = voiceoverText;
-        voiceoverCard.classList.remove('hidden');
+      if (!voiceoverText) return;
+
+      const cardEl = createVoiceoverCardElement(voiceoverText);
+      if (matchedHeadingEl && matchedHeadingEl.parentNode) {
+        matchedHeadingEl.parentNode.insertBefore(cardEl, matchedHeadingEl);
+        matchedHeadingEl.remove();
+        nodesToRemove.forEach((n) => n.remove());
+      } else if (fallbackTableWrapper && fallbackTableWrapper.parentNode) {
+        fallbackTableWrapper.parentNode.insertBefore(cardEl, fallbackTableWrapper.nextSibling);
       } else {
-        voiceoverContent.textContent = '';
-        voiceoverCard.classList.add('hidden');
+        containerEl.appendChild(cardEl);
       }
     }
 
@@ -1513,7 +1576,6 @@
       }
 
       if (questions.length > 0) {
-        document.getElementById('voiceoverCard')?.classList.add('hidden');
         if (copyResultBtn) copyResultBtn.classList.add('hidden');
       } else {
         extractAndRenderVoiceover(cleanText, resultContent);
@@ -1568,7 +1630,6 @@
       document.getElementById('stage1Card')?.classList.add('hidden');
       document.getElementById('stage2Card')?.classList.add('hidden');
       document.getElementById('resultCard')?.classList.add('hidden');
-      document.getElementById('voiceoverCard')?.classList.add('hidden');
       document.getElementById('dynamicQuestionsCard')?.classList.add('hidden');
       document.getElementById('followUpCard')?.classList.add('hidden');
 
@@ -1925,13 +1986,6 @@ ${
       document.getElementById('copyResultBtn')?.addEventListener('click', () => {
         if (state.lastRawOutput) copyTextToClipboard(state.lastRawOutput);
       });
-      document.getElementById('copyVoiceoverBtn')?.addEventListener('click', () => {
-        if (state.lastVoiceoverText) {
-          copyTextToClipboard(state.lastVoiceoverText);
-        } else {
-          showToast('目前沒有可複製的口說稿');
-        }
-      });
       document.getElementById('clearResultBtn')?.addEventListener('click', () => {
         state.conversationHistory = [];
         state.lastRawOutput = '';
@@ -1941,7 +1995,6 @@ ${
         document.getElementById('stage1Card')?.classList.add('hidden');
         document.getElementById('stage2Card')?.classList.add('hidden');
         document.getElementById('resultCard')?.classList.add('hidden');
-        document.getElementById('voiceoverCard')?.classList.add('hidden');
         document.getElementById('dynamicQuestionsCard')?.classList.add('hidden');
         document.getElementById('followUpCard')?.classList.add('hidden');
         showToast('已清空目前結果');
