@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>自媒體創作工具</title>
+  <title>自媒體工具</title>
 
   <!-- 手機加入主畫面 (PWA / iOS Web App) 設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -311,39 +311,39 @@
           <label class="block text-xs font-semibold text-mocha tracking-wide">
             2. 內容類型
           </label>
-          <div id="typeGroup" class="grid grid-cols-4 gap-1.5">
-            <button type="button" data-value="美食" class="type-pill py-2 px-1 rounded-xl text-xs font-semibold border border-latte bg-latte text-white shadow-pill transition-all active:scale-95">
-              🍜 美食
-            </button>
-            <button type="button" data-value="旅遊" class="type-pill py-2 px-1 rounded-xl text-xs font-semibold border border-borderSoft bg-cream text-mocha transition-all active:scale-95">
-              ✈️ 旅遊
-            </button>
-            <button type="button" data-value="商品開箱" class="type-pill py-2 px-1 rounded-xl text-xs font-semibold border border-borderSoft bg-cream text-mocha transition-all active:scale-95">
-              📦 開箱
-            </button>
-            <button type="button" data-value="賣貨（團購／導購）" class="type-pill py-2 px-1 rounded-xl text-xs font-semibold border border-borderSoft bg-cream text-mocha transition-all active:scale-95">
-              🛒 賣貨
-            </button>
-          </div>
+        <!-- 3. 產品／店家名稱 -->
+        <div class="space-y-1.5">
+          <label for="targetNameInput" class="block text-xs font-semibold text-mocha tracking-wide">
+            3. 產品／店家名稱 <span class="text-rose-500">*</span>
+          </label>
+          <input
+            id="targetNameInput"
+            type="text"
+            placeholder="例：台中西區 某某拉麵、Dyson V12 吸塵器、某某牌膠原蛋白..."
+            class="w-full bg-cream border border-borderSoft focus:border-latte focus:bg-white focus:outline-none rounded-2xl px-3.5 py-2.5 text-sm text-coffee placeholder:text-mocha/50 transition-colors"
+          />
+          <p class="text-[11px] text-mocha/80">
+            🔍 AI 會先上網搜尋此商品／店家的販售項目、特色與網路評價，再進行撰寫
+          </p>
         </div>
 
-        <!-- 3. 產品／店家名稱與真實體驗 -->
+        <!-- 4. 你的真實體驗 -->
         <div class="space-y-1.5">
           <label for="experienceInput" class="block text-xs font-semibold text-mocha tracking-wide">
-            3. 產品／店家名稱 ＋ 你的真實體驗 <span class="text-rose-500">*</span>
+            4. 你的真實體驗（一句話也行，讓內容更有你的靈魂）
           </label>
           <textarea
             id="experienceInput"
             rows="3"
-            placeholder="例：台中西區某某拉麵，下班累到爆去吃，湯頭超濃但不死鹹，叉燒厚到很扯，缺點是假日要排半小時..."
+            placeholder="例：下班累到爆去吃，湯頭超濃但不死鹹，叉燒厚到很扯，缺點是假日要排半小時..."
             class="w-full bg-cream border border-borderSoft focus:border-latte focus:bg-white focus:outline-none rounded-2xl p-3 text-sm text-coffee placeholder:text-mocha/50 transition-colors resize-none"
           ></textarea>
         </div>
 
-        <!-- 4. 價格／活動／連結 -->
+        <!-- 5. 價格／活動／連結 -->
         <div class="space-y-1.5">
           <label for="promoInput" class="block text-xs font-semibold text-mocha tracking-wide">
-            4. 價格／活動／連結（選填，沒有可留空）
+            5. 價格／活動／連結（選填，沒有可留空）
           </label>
           <input
             id="promoInput"
@@ -396,7 +396,7 @@
                   <div id="filePreviewList" class="space-y-2 hidden"></div>
 
                   <p class="text-[11px] text-mocha bg-milkTea/70 rounded-xl px-3 py-2 leading-relaxed">
-                    💡 兩階段作業：上傳後 AI 會先完整閱讀所有圖片與檔案並產出「規範解析清單」，確認無遺漏後再開始創作。
+                    💡 三階段作業：AI 會先搜尋分析商品／店家，再完整閱讀所有業配圖片與規範，確認無誤後才開始創作。
                   </p>
                 </div>
 
@@ -524,7 +524,45 @@
           </div>
         </div>
 
-        <!-- 階段 1：業配檔案完整閱讀與規範解析結果（可收合卡片） -->
+        <!-- 三階段執行進度條 -->
+        <div id="pipelineStepper" class="bg-card border border-borderSoft rounded-2xl px-3 py-2.5 shadow-sm">
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div id="step1Badge" class="rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-cream text-mocha transition-all">
+              1. 分析商品/店家
+            </div>
+            <div id="step2Badge" class="rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-cream text-mocha transition-all">
+              2. 確認業配規範
+            </div>
+            <div id="step3Badge" class="rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-cream text-mocha transition-all">
+              3. 給出內容
+            </div>
+          </div>
+        </div>
+
+        <!-- 階段 1：商品／店家網路搜尋與深度分析（可收合卡片） -->
+        <div id="researchCard" class="hidden bg-card border border-caramel/60 rounded-3xl overflow-hidden shadow-soft">
+          <button
+            id="researchToggle"
+            type="button"
+            class="w-full px-4 py-3 bg-milkTea/70 flex items-center justify-between text-left gap-2"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-sm">🔍</span>
+              <span class="text-xs font-bold text-coffee truncate">階段 1：商品／店家網路搜尋與深度分析</span>
+            </div>
+            <svg id="researchChevron" class="w-4 h-4 text-mocha transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="researchBody" class="collapse-content">
+            <div class="collapse-inner">
+              <div id="researchContent" class="p-4 markdown-body border-t border-borderSoft text-xs"></div>
+              <div id="researchSources" class="hidden px-4 pb-3.5 pt-1 border-t border-borderSoft/60 space-y-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 階段 2：業配規範完整閱讀與確認（可收合卡片） -->
         <div id="briefAnalysisCard" class="hidden bg-card border border-caramel/60 rounded-3xl overflow-hidden shadow-soft">
           <button
             id="briefAnalysisToggle"
@@ -533,7 +571,7 @@
           >
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-sm">📋</span>
-              <span class="text-xs font-bold text-coffee truncate">階段 1：業配檔案完整閱讀與規範解析結果</span>
+              <span class="text-xs font-bold text-coffee truncate">階段 2：業配規範完整閱讀與確認</span>
             </div>
             <svg id="briefAnalysisChevron" class="w-4 h-4 text-mocha transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -874,6 +912,7 @@ Reels 輸出格式（照順序，不要省略）：
       type: '美食',
       isSponsor: false,
       isAdvancedOpen: false,
+      isResearchOpen: false,
       isBriefAnalysisOpen: false,
       isLoading: false,
       uploadedFiles: [],       // { id, name, size, kind: 'image'|'pdf'|'docx'|'text', mimeType, base64?, textContent?, previewUrl? }
@@ -906,6 +945,7 @@ Reels 輸出格式（照順序，不要省略）：
 
         modePills: document.querySelectorAll('.mode-pill'),
         typePills: document.querySelectorAll('.type-pill'),
+        targetNameInput: document.getElementById('targetNameInput'),
         experienceInput: document.getElementById('experienceInput'),
         promoInput: document.getElementById('promoInput'),
         sponsorToggle: document.getElementById('sponsorToggle'),
@@ -926,6 +966,16 @@ Reels 輸出格式（照順序，不要省略）：
         generateBtn: document.getElementById('generateBtn'),
         resultArea: document.getElementById('resultArea'),
         usedModelBadge: document.getElementById('usedModelBadge'),
+        pipelineStepper: document.getElementById('pipelineStepper'),
+        step1Badge: document.getElementById('step1Badge'),
+        step2Badge: document.getElementById('step2Badge'),
+        step3Badge: document.getElementById('step3Badge'),
+        researchCard: document.getElementById('researchCard'),
+        researchToggle: document.getElementById('researchToggle'),
+        researchChevron: document.getElementById('researchChevron'),
+        researchBody: document.getElementById('researchBody'),
+        researchContent: document.getElementById('researchContent'),
+        researchSources: document.getElementById('researchSources'),
         briefAnalysisCard: document.getElementById('briefAnalysisCard'),
         briefAnalysisToggle: document.getElementById('briefAnalysisToggle'),
         briefAnalysisChevron: document.getElementById('briefAnalysisChevron'),
@@ -1384,16 +1434,78 @@ Reels 輸出格式（照順序，不要省略）：
       els.advancedChevron.classList.toggle('rotate-180', state.isAdvancedOpen);
     }
 
+    function toggleResearchCard(forceState) {
+      state.isResearchOpen = typeof forceState === 'boolean' ? forceState : !state.isResearchOpen;
+      els.researchBody.classList.toggle('open', state.isResearchOpen);
+      els.researchChevron.classList.toggle('rotate-180', state.isResearchOpen);
+    }
+
     function toggleBriefAnalysisCard(forceState) {
       state.isBriefAnalysisOpen = typeof forceState === 'boolean' ? forceState : !state.isBriefAnalysisOpen;
       els.briefAnalysisBody.classList.toggle('open', state.isBriefAnalysisOpen);
       els.briefAnalysisChevron.classList.toggle('rotate-180', state.isBriefAnalysisOpen);
     }
 
+    function updatePipelineStep(activeStep, hasSponsorStep) {
+      const styleMap = {
+        idle: 'rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-cream text-mocha/60 transition-all',
+        active: 'rounded-xl py-1.5 px-1 text-[11px] font-bold bg-latte text-white shadow-sm transition-all',
+        done: 'rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-milkTea text-coffee transition-all',
+        skipped: 'rounded-xl py-1.5 px-1 text-[11px] font-medium bg-cream/60 text-mocha/45 line-through transition-all',
+      };
+
+      els.step1Badge.className = activeStep === 1 ? styleMap.active : activeStep > 1 ? styleMap.done : styleMap.idle;
+      els.step1Badge.textContent = activeStep > 1 ? '✓ 1. 已分析' : '1. 分析商品/店家';
+
+      if (!hasSponsorStep && activeStep >= 2) {
+        els.step2Badge.className = styleMap.skipped;
+        els.step2Badge.textContent = '2. 無業配規範';
+      } else {
+        els.step2Badge.className = activeStep === 2 ? styleMap.active : activeStep > 2 ? styleMap.done : styleMap.idle;
+        els.step2Badge.textContent = activeStep > 2 ? '✓ 2. 已確認規範' : '2. 確認業配規範';
+      }
+
+      els.step3Badge.className = activeStep === 3 ? styleMap.active : activeStep > 3 ? styleMap.done : styleMap.idle;
+      els.step3Badge.textContent = activeStep > 3 ? '✓ 3. 已給出內容' : '3. 給出內容';
+    }
+
     // =========================================================================
-    // 8. 呼叫 Google Gemini API（含多模型自動備援機制）
+    // 8. 呼叫 Google Gemini API（含 Google 搜尋聯網與多模型自動備援機制）
     // =========================================================================
-    async function callSingleGeminiModel(apiKey, modelId, contents, systemInstructionText) {
+    function extractGroundingSources(data) {
+      const candidate = data && data.candidates && data.candidates[0];
+      const metadata = candidate && candidate.groundingMetadata;
+      if (!metadata) return [];
+
+      const seen = new Set();
+      const sources = [];
+
+      if (Array.isArray(metadata.groundingChunks)) {
+        metadata.groundingChunks.forEach((chunk) => {
+          const uri = chunk && chunk.web && chunk.web.uri;
+          const title = (chunk && chunk.web && chunk.web.title) || uri;
+          if (uri && !seen.has(uri)) {
+            seen.add(uri);
+            sources.push({ uri, title });
+          }
+        });
+      }
+
+      if (Array.isArray(metadata.groundingAttributions)) {
+        metadata.groundingAttributions.forEach((attr) => {
+          const uri = attr && attr.web && attr.web.uri;
+          const title = (attr && attr.web && attr.web.title) || uri;
+          if (uri && !seen.has(uri)) {
+            seen.add(uri);
+            sources.push({ uri, title });
+          }
+        });
+      }
+
+      return sources.slice(0, 6);
+    }
+
+    async function callSingleGeminiModel(apiKey, modelId, contents, systemInstructionText, options = {}) {
       const cleanModel = modelId.replace(/^models\//, '');
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
@@ -1403,10 +1515,14 @@ Reels 輸出格式（照順序，不要省略）：
         },
         contents,
         generationConfig: {
-          temperature: 0.78,
+          temperature: typeof options.temperature === 'number' ? options.temperature : 0.78,
           topP: 0.92,
         },
       };
+
+      if (options.useSearch) {
+        payload.tools = [{ google_search: {} }];
+      }
 
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -1442,10 +1558,11 @@ Reels 輸出格式（照順序，不要省略）：
         throw new Error('AI 未回傳文字內容，請稍後再試或調整輸入。');
       }
 
-      return { text: text.trim(), usedModel: cleanModel };
+      const sources = extractGroundingSources(data);
+      return { text: text.trim(), usedModel: cleanModel, sources };
     }
 
-    async function callGeminiWithFallback(contents, customSystemInstruction) {
+    async function callGeminiWithFallback(contents, customSystemInstruction, options = {}) {
       const apiKey = getSavedApiKey();
       const primaryModel = getSavedModel().replace(/^models\//, '');
       if (!apiKey) {
@@ -1459,22 +1576,34 @@ Reels 輸出格式（照順序，不要省略）：
       for (let i = 0; i < candidates.length; i++) {
         const modelToTry = candidates[i];
         try {
-          const res = await callSingleGeminiModel(apiKey, modelToTry, contents, sysText);
+          const res = await callSingleGeminiModel(apiKey, modelToTry, contents, sysText, options);
           if (i > 0) {
             showToast(`⚡ 已自動切換至相容模型：${res.usedModel}`);
           }
           return res;
         } catch (err) {
           lastErr = err;
-          // 若為 401/403 金鑰錯誤，直接中止不重試
           if (err.status === 401 || err.status === 403) {
             throw new Error('API Key 無效或權限不足，請檢查右上角金鑰設定。');
           }
-          // 僅針對 404 (找不到模型) 或 429 (額度滿) 自動嘗試下一個備援模型
-          if (err.status !== 404 && err.status !== 429) {
+          // 若開啟聯網搜尋時遇到 400（該模型不支援 google_search），嘗試下一個支援搜尋的模型
+          const canRetryNext =
+            err.status === 404 ||
+            err.status === 429 ||
+            (options.useSearch && err.status === 400);
+          if (!canRetryNext) {
             throw err;
           }
         }
+      }
+
+      // 若所有模型皆無法啟用 google_search，自動降級為一般模式以免流程中斷
+      if (options.useSearch) {
+        showToast('⚠️ 目前模型不支援即時搜尋，改以內建知識分析');
+        return await callGeminiWithFallback(contents, customSystemInstruction, {
+          ...options,
+          useSearch: false,
+        });
       }
 
       throw new Error(
@@ -1484,8 +1613,80 @@ Reels 輸出格式（照順序，不要省略）：
     }
 
     // =========================================================================
-    // 9. 兩階段業配閱讀 + 組合 Prompt + 對話渲染
+    // 9. 三階段流程：階段 1 搜尋分析 > 階段 2 確認業配規範 > 階段 3 產出內容
     // =========================================================================
+    function renderResearchSources(sources) {
+      els.researchSources.innerHTML = '';
+      if (!Array.isArray(sources) || sources.length === 0) {
+        els.researchSources.classList.add('hidden');
+        return;
+      }
+
+      const label = document.createElement('p');
+      label.className = 'text-[11px] font-semibold text-mocha';
+      label.textContent = '🌐 網路搜尋參考來源：';
+      els.researchSources.appendChild(label);
+
+      const list = document.createElement('div');
+      list.className = 'flex flex-wrap gap-1.5';
+      sources.forEach((src) => {
+        const a = document.createElement('a');
+        a.href = src.uri;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'inline-block max-w-full truncate text-[11px] text-latte hover:text-latteDark bg-cream border border-borderSoft rounded-lg px-2 py-1 transition-colors';
+        a.textContent = `↗ ${src.title}`;
+        list.appendChild(a);
+      });
+
+      els.researchSources.appendChild(list);
+      els.researchSources.classList.remove('hidden');
+    }
+
+    async function runStage1Research(targetName, experience) {
+      const isStoreType = state.type === '美食' || state.type === '旅遊';
+
+      const promptLines = [
+        `你現在正執行【階段 1：商品／店家網路搜尋與深度分析】。`,
+        `請務必使用 Google 搜尋工具，仔細查詢以下目標的真實網路資料，切勿憑空編造，也先不要寫腳本或脆文。`,
+        `- 內容類型：${state.type}`,
+        `- 目標名稱：${targetName}`,
+      ];
+
+      if (experience) {
+        promptLines.push(`- 創作者提供的初步體驗參考：${experience}`);
+      }
+
+      if (isStoreType) {
+        promptLines.push(
+          `\n因為這是「${state.type}（店家／景點）」類型，請搜尋並精準整理以下 5 項分析（Markdown 格式）：`,
+          `1. **店家／景點基本資料與販售項目**：地點／區域、主打賣什麼商品或招牌必點菜色、價位區間、營業／排隊特色。`,
+          `2. **網路真實評價彙整（好評 vs 負評／雷點）**：整理 Google 評論、Dcard、PTT、Threads 或部落格上大家最常誇獎的點，以及常見缺點（如排隊久、停車難、份量、價格等）。`,
+          `3. **核心特色與差異化賣點**：這家店最吸睛、最適合拍短影音的畫面或「去了才知道」的反差點。`,
+          `4. **最適合的 TA 與消費情境**：什麼人、什麼時候去最有感（例如下班聚餐、約會、帶爸媽、半夜嘴饞）。`,
+          `5. **查無資料／待確認項目**：網路上查不到或有落差的資訊，直接標註「待確認」。`
+        );
+      } else {
+        promptLines.push(
+          `\n因為這是「${state.type}（產品）」類型，請搜尋並精準整理以下 5 項分析（Markdown 格式）：`,
+          `1. **商品定位與核心功能**：這項產品是什麼、主打解決什麼生活痛點、核心規格或特色（講白話，不要照抄官網文宣）。`,
+          `2. **網路真實評價彙整（好評 vs 缺點／不適合誰）**：整理 Dcard、PTT、Threads、電商評價中網友最推的點，以及真實吐槽點或勸退點。`,
+          `3. **市場價格與競品對比**：一般售價區間、跟同類型產品相比的優勢或反差感。`,
+          `4. **最適合的 TA 與使用場景**：最容易被燒到的族群與具體困擾情境。`,
+          `5. **查無資料／待確認項目**：若產品太新或網路資訊不足，請誠實標註「待確認」，絕對不要自己編造。`
+        );
+      }
+
+      const stage1Contents = [{ role: 'user', parts: [{ text: promptLines.join('\n') }] }];
+      const stage1Sys =
+        '你是專業的自媒體選品與市場調研分析師。你必須先透過 Google 搜尋查證商品或店家的真實資料、販售項目與網路評價，整理出客觀、精準、不造假的分析報告。查不到的細節一律標註「待確認」。';
+
+      return await callGeminiWithFallback(stage1Contents, stage1Sys, {
+        useSearch: true,
+        temperature: 0.35,
+      });
+    }
+
     function buildBriefFileParts() {
       const textChunks = [];
       const mediaParts = [];
@@ -1506,22 +1707,22 @@ Reels 輸出格式（照順序，不要省略）：
       return { textChunks, mediaParts };
     }
 
-    async function runStage1ReadBrief() {
+    async function runStage2ReadBrief(researchText) {
       const { textChunks, mediaParts } = buildBriefFileParts();
       const must = els.briefMust.value.trim();
       const forbidden = els.briefForbidden.value.trim();
       const claims = els.briefClaims.value.trim();
 
       const instructionLines = [
-        '你現在正執行【階段 1：業配檔案完整閱讀與規範解析】。',
-        '請逐字逐頁、完整閱讀使用者上傳的所有圖片、PDF 與文件內容，切勿開始寫腳本或脆文。',
+        '你現在正執行【階段 2：業配規範完整閱讀與確認】。',
+        '請逐字逐頁、完整閱讀使用者上傳的所有圖片、PDF、文件與手動填寫的品牌規範，並對照【階段 1 商品／店家分析】，切勿開始寫腳本或脆文。',
         '請精準整理成以下結構化清單（Markdown 格式）：',
         '1. **品牌與產品核心資訊**（品名、活動檔期、優惠／折扣碼、指定連結）',
         '2. **必講重點與指定話術**（逐條列出，不可遺漏）',
         '3. **指定畫面／拍攝要求**（若有）',
         '4. **指定標籤／@帳號／Hashtag**',
         '5. **禁講詞彙與宣稱限制**（不可說的詞、不可比較的對象、法規或療效限制）',
-        '6. **真實原則衝突提醒**（檢查是否有要求創作者說出未體驗過的效果或過度誇大之處）',
+        '6. **真實原則與市場評價衝突提醒**（檢查品牌要求是否與階段 1 查到的事實或創作者真實原則衝突）',
       ];
 
       if (must) instructionLines.push(`\n使用者手動補充必講：${must}`);
@@ -1530,28 +1731,34 @@ Reels 輸出格式（照順序，不要省略）：
       if (textChunks.length > 0) {
         instructionLines.push('\n以下為上傳之文件文字內容：\n' + textChunks.join('\n\n'));
       }
+      if (researchText) {
+        instructionLines.push(`\n【參考：階段 1 商品／店家分析摘要】\n${researchText}`);
+      }
 
-      const stage1Contents = [
+      const stage2Contents = [
         {
           role: 'user',
           parts: [{ text: instructionLines.join('\n') }, ...mediaParts],
         },
       ];
 
-      const stage1Sys = '你是嚴謹的業配 Brief 規範解析專家。你只負責逐字完整閱讀上傳的圖片與檔案並精準提取所有合作規範，不遺漏任何細節，也不自行編造。';
-      return await callGeminiWithFallback(stage1Contents, stage1Sys);
+      const stage2Sys = '你是嚴謹的業配 Brief 規範解析專家。你只負責逐字完整閱讀所有品牌規範並精準提取合作限制，不遺漏任何細節，也不自行編造。';
+      return await callGeminiWithFallback(stage2Contents, stage2Sys, { temperature: 0.25 });
     }
 
-    function buildGenerationPrompt(parsedBriefText) {
-      const experience = els.experienceInput.value.trim();
+    function buildGenerationPrompt(researchText, parsedBriefText) {
+      const targetName = els.targetNameInput.value.trim();
+      const experience = els.experienceInput.value.trim() || '（未額外補充個人體驗，請以階段 1 查到的真實特色與網友公認賣點切入，凡涉及我個人未說過的體驗或細節請標「待確認」）';
       const promo = els.promoInput.value.trim() || '無';
       const emotion = els.emotionInput.value.trim() || '隨機';
       const duration = els.durationInput.value.trim() || '30–60 秒';
 
       const promptLines = [
+        `你現在正執行【階段 3：正式生成原創內容】。請嚴格根據【階段 1 商品／店家深度分析】與【階段 2 業配規範（若有）】，用蓋文（Gavin）的專屬風格產出完整內容。`,
         `- 要哪種：${state.mode}`,
         `- 類型：${state.type}`,
-        `- 產品或店家名稱＋真實體驗：${experience}`,
+        `- 產品或店家名稱：${targetName}`,
+        `- 我的真實體驗：${experience}`,
         `- 價格／活動／連結：${promo}`,
         `- 想用的情緒或引擎：${emotion}`,
       ];
@@ -1560,27 +1767,32 @@ Reels 輸出格式（照順序，不要省略）：
         promptLines.push(`- Reels 目標秒數：${duration}`);
       }
 
+      if (researchText) {
+        promptLines.push(
+          `\n【已完成之階段 1：商品／店家網路搜尋與深度分析（請充分運用裡面的招牌商品、真實特色、網友評價與痛點來寫，切勿脫離事實）】\n${researchText}\n【階段 1 分析結束】`
+        );
+      }
+
       if (state.isSponsor) {
-        const must = els.briefMust.value.trim();
-        const forbidden = els.briefForbidden.value.trim();
-        const claims = els.briefClaims.value.trim();
-
         promptLines.push(`- 是否業配：是（請嚴格遵守業配規則並於最後附【品牌需求對照表】）`);
-        if (must) promptLines.push(`  - 手動補充必講：${must}`);
-        if (forbidden) promptLines.push(`  - 手動補充禁講：${forbidden}`);
-        if (claims) promptLines.push(`  - 手動補充宣稱限制：${claims}`);
-
         if (parsedBriefText) {
           promptLines.push(
-            `\n【已完成閱讀之業配檔案完整規範解析（務必 100% 遵守且不可遺漏）】\n${parsedBriefText}\n【規範解析結束】`
+            `\n【已完成之階段 2：業配規範完整確認清單（務必 100% 遵守且不可遺漏）】\n${parsedBriefText}\n【階段 2 規範結束】`
           );
+        } else {
+          const must = els.briefMust.value.trim();
+          const forbidden = els.briefForbidden.value.trim();
+          const claims = els.briefClaims.value.trim();
+          if (must) promptLines.push(`  - 必講：${must}`);
+          if (forbidden) promptLines.push(`  - 禁講：${forbidden}`);
+          if (claims) promptLines.push(`  - 宣稱限制：${claims}`);
         }
       } else {
         promptLines.push(`- 是否業配：否`);
       }
 
       promptLines.push(
-        `\n【原創防抄襲要求】請完全消化上述資訊，100% 以蓋文（Gavin）真實口語原創撰寫，嚴禁照抄廠商公版文案或網路既有腳本，並在自我檢查中附上原創確認。`
+        `\n【原創與真實性鐵律】請完全消化上述分析與規範，100% 以蓋文（Gavin）真實口語原創撰寫，嚴禁照抄廠商公版文案或網路既有腳本；未確認的個人體驗、價格、折扣或連結請誠實標註「待確認」，並在自我檢查中附上原創確認。`
       );
 
       return [{ text: promptLines.join('\n') }];
@@ -1633,7 +1845,7 @@ Reels 輸出格式（照順序，不要省略）：
     }
 
     // =========================================================================
-    // 10. 主流程：初次生成（含兩階段業配閱讀）與多輪微調
+    // 10. 主流程：三階段生成（分析商品/店家 > 確認業配規範 > 給出內容）與多輪微調
     // =========================================================================
     async function handleGenerate() {
       if (state.isLoading) return;
@@ -1644,59 +1856,103 @@ Reels 輸出格式（照順序，不要省略）：
         return;
       }
 
+      const targetName = els.targetNameInput.value.trim();
       const experience = els.experienceInput.value.trim();
-      if (!experience) {
-        showToast('請先輸入產品／店家名稱與你的真實體驗');
-        els.experienceInput.focus();
+      if (!targetName) {
+        showToast('請先輸入產品或店家名稱');
+        els.targetNameInput.focus();
         return;
       }
 
-      const hasSponsorFiles = state.isSponsor && state.uploadedFiles.length > 0;
+      const hasManualBrief =
+        els.briefMust.value.trim().length > 0 ||
+        els.briefForbidden.value.trim().length > 0 ||
+        els.briefClaims.value.trim().length > 0;
+      const hasSponsorStep =
+        state.isSponsor && (state.uploadedFiles.length > 0 || hasManualBrief);
 
       els.chatThread.innerHTML = '';
+      els.researchCard.classList.add('hidden');
+      els.researchContent.innerHTML = '';
+      els.researchSources.innerHTML = '';
+      els.researchSources.classList.add('hidden');
+      toggleResearchCard(false);
+
       els.briefAnalysisCard.classList.add('hidden');
       els.briefAnalysisContent.innerHTML = '';
       toggleBriefAnalysisCard(false);
+
       els.resultArea.classList.remove('hidden');
       updateUsedModelBadge('');
 
       try {
-        let parsedBriefText = '';
+        // -------------------------------------------------------------------
+        // 階段 1：上網搜尋並深度分析商品／店家（必執行）
+        // -------------------------------------------------------------------
+        updatePipelineStep(1, hasSponsorStep);
+        const searchHint =
+          state.type === '美食' || state.type === '旅遊'
+            ? `階段 1/3：正在搜尋「${targetName}」的販售項目、特色與網路真實評價...`
+            : `階段 1/3：正在搜尋「${targetName}」的商品特色、評價與痛點分析...`;
+        setLoadingState(true, searchHint);
 
-        // 階段 1：若有上傳業配檔案或圖片，先完整閱讀並輸出規範解析結果
-        if (hasSponsorFiles) {
-          setLoadingState(true, `階段 1/2：正在完整閱讀 ${state.uploadedFiles.length} 份業配檔案與圖片規範...`);
-          const stage1Result = await runStage1ReadBrief();
-          parsedBriefText = stage1Result.text;
+        const stage1Result = await runStage1Research(targetName, experience);
+        const researchText = stage1Result.text;
+
+        els.researchContent.innerHTML = '';
+        els.researchContent.appendChild(renderMarkdownSafe(researchText));
+        renderResearchSources(stage1Result.sources);
+        els.researchCard.classList.remove('hidden');
+        toggleResearchCard(true);
+        updateUsedModelBadge(stage1Result.usedModel);
+
+        // -------------------------------------------------------------------
+        // 階段 2：確認業配規範（若有開啟業配並提供檔案或手動規範）
+        // -------------------------------------------------------------------
+        let parsedBriefText = '';
+        if (hasSponsorStep) {
+          updatePipelineStep(2, true);
+          const briefHint =
+            state.uploadedFiles.length > 0
+              ? `階段 2/3：正在完整閱讀 ${state.uploadedFiles.length} 份業配檔案與品牌規範...`
+              : '階段 2/3：正在整理與確認業配品牌規範...';
+          setLoadingState(true, briefHint);
+
+          const stage2Result = await runStage2ReadBrief(researchText);
+          parsedBriefText = stage2Result.text;
 
           els.briefAnalysisContent.innerHTML = '';
           els.briefAnalysisContent.appendChild(renderMarkdownSafe(parsedBriefText));
           els.briefAnalysisCard.classList.remove('hidden');
           toggleBriefAnalysisCard(true);
-          updateUsedModelBadge(stage1Result.usedModel);
+          updateUsedModelBadge(stage2Result.usedModel);
         }
 
-        // 階段 2：正式生成原創 Reels 腳本與／或 Threads 脆文
+        // -------------------------------------------------------------------
+        // 階段 3：正式生成原創 Reels 腳本與／或 Threads 脆文
+        // -------------------------------------------------------------------
+        updatePipelineStep(3, hasSponsorStep);
         setLoadingState(
           true,
-          hasSponsorFiles
-            ? '階段 2/2：已完整掌握業配規範，正在生成 100% 原創蓋文內容...'
-            : '正在用蓋文的語氣構思原創內容...'
+          hasSponsorStep
+            ? '階段 3/3：已完成商品分析與業配規範確認，正在生成蓋文專屬原創內容...'
+            : '階段 3/3：已完成商品／店家深度分析，正在生成蓋文專屬原創內容...'
         );
 
-        const userParts = buildGenerationPrompt(parsedBriefText);
+        const userParts = buildGenerationPrompt(researchText, parsedBriefText);
         state.conversationHistory = [{ role: 'user', parts: userParts }];
 
-        const stage2Result = await callGeminiWithFallback(state.conversationHistory);
+        const stage3Result = await callGeminiWithFallback(state.conversationHistory);
         state.conversationHistory.push({
           role: 'model',
-          parts: [{ text: stage2Result.text }],
+          parts: [{ text: stage3Result.text }],
         });
-        state.latestAiMarkdown = stage2Result.text;
+        state.latestAiMarkdown = stage3Result.text;
 
-        updateUsedModelBadge(stage2Result.usedModel);
-        appendMessageBubble('model', stage2Result.text);
-        showToast('✨ 生成完成！');
+        updatePipelineStep(4, hasSponsorStep);
+        updateUsedModelBadge(stage3Result.usedModel);
+        appendMessageBubble('model', stage3Result.text);
+        showToast('✨ 三階段分析與內容生成完成！');
       } catch (err) {
         appendMessageBubble('model', `⚠️ **生成失敗**\n\n${err.message}`);
         showToast('生成失敗，請確認 API 設定或稍後再試');
@@ -1819,6 +2075,7 @@ Reels 輸出格式（照順序，不要省略）：
         }
       });
       els.advancedToggleBtn.addEventListener('click', toggleAdvanced);
+      els.researchToggle.addEventListener('click', () => toggleResearchCard());
       els.briefAnalysisToggle.addEventListener('click', () => toggleBriefAnalysisCard());
 
       // 業配檔案上傳事件（點擊與拖曳）
@@ -1844,6 +2101,10 @@ Reels 輸出格式（照順序，不要省略）：
         state.conversationHistory = [];
         state.latestAiMarkdown = '';
         els.chatThread.innerHTML = '';
+        els.researchCard.classList.add('hidden');
+        els.researchContent.innerHTML = '';
+        els.researchSources.innerHTML = '';
+        els.researchSources.classList.add('hidden');
         els.briefAnalysisCard.classList.add('hidden');
         els.briefAnalysisContent.innerHTML = '';
         els.resultArea.classList.add('hidden');
