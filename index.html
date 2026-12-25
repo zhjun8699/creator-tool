@@ -771,11 +771,14 @@
 - 最後附「品牌需求對照表」：每一項必講需求對應到哪一句、哪個畫面／哪一段，讓我交稿前逐項檢查。
 - 提醒我標示合作。
 
-【模組 A：Reels 腳本】
+【標題命名規定】
+- 輸出標題嚴禁出現「模組 A」「模組 B」等字眼，請直接寫「Reels 腳本」或「Threads 脆文」。
+
+【Reels 腳本規則】
 - 預設長度 30–60 秒，口播約 180–300 字。我有指定秒數就照指定。
 - 結尾常用：「購買資訊放在內文，快去看看吧」「感謝觀看 Bye」，或依我給的 CTA（留言關鍵字、折扣碼、連結）調整。
 - 畫面地點就是說服力：餐廳拍排隊人潮和上菜，飯店拍泳池和窗外景，產品在實際使用情境拍，不要坐在桌前介紹。美食要有排隊、上菜、拉絲、切開這類一眼看懂的鏡頭；旅遊拍現場氛圍，不要只報資訊。
-- Reels 輸出格式（照順序，不要省略）：
+- Reels 腳本輸出格式（照順序，不要省略）：
   1. 企劃卡：類型／TA／要解決的問題／選用的情緒與催化劑（2–4 個，寫為什麼選）／開頭鉤子。
   2. 完整分鏡腳本表（Markdown 表格）：時間｜畫面（在哪拍、拍什麼）｜口播（逐句）｜字幕重點字。
   3. 純口說稿（提詞機版）：請以「### 純口說稿」為標題，將分鏡表中的所有口播逐句串成一段可直接照唸的純口語文稿，不要時間戳記、不要畫面提示、不要多餘括號說明。
@@ -785,7 +788,7 @@
   7. 自我檢查：六要素齊不齊、還缺哪一塊拼圖、有沒有編造或待確認的地方。
   8. 另外給 3 個不同情緒的開頭鉤子備選（請用「### 另外 3 個開頭鉤子備選」為標題，並用編號 1. 2. 3. 列出），讓我挑。
 
-【模組 B：Threads 脆文】
+【Threads 脆文規則】
 脆文不是廣告文案，是「一個真人剛被燒到、忍不住發文」的語氣。斷行、碎句、一眼看完，禁止長段落。
 - 字數硬限制（最高優先）：每則脆文主文字數嚴格不能超過 50 字！必須極致精簡、一眼秒懂，超過就刪減重寫，其餘補充細節一律放到「串文 1」。
 - 公式：
@@ -809,8 +812,8 @@
 
 【兩個都要時的輸出順序】
 1. 共通企劃卡（一份就好）：類型／TA／問題／賣點／情緒催化劑。
-2. Reels 腳本（模組 A 格式，務必包含「### 純口說稿」與「### 另外 3 個開頭鉤子備選」）。
-3. 脆文 3 版（模組 B 格式），賣點與 Reels 一致，但開頭和引擎可以不同。
+2. Reels 腳本（照 Reels 腳本輸出格式，務必包含「### 純口說稿」與「### 另外 3 個開頭鉤子備選」）。
+3. Threads 脆文（3 個版本，照 Threads 脆文輸出格式），賣點與 Reels 一致，但開頭和引擎可以不同。
 4. 品牌需求對照表（業配才需要，兩種平台一起對）。
 5. 待確認清單：缺的價格、連結、體驗細節一次列完。
 
@@ -1422,8 +1425,16 @@
           'select-hook-btn inline-flex items-center gap-1 px-3 py-1 rounded-full bg-latte/15 border border-latte/40 text-[11px] font-bold text-latteDark hover:bg-latte hover:text-white active:scale-95 transition';
         btn.textContent = '✨ 選這版';
         btn.addEventListener('click', () => {
-          const prompt = `我要選擇第 ${idx + 1} 個開頭鉤子備選：「${hookText}」。請直接用這個開頭重新撰寫完整的 Reels 腳本（包含更新後的企劃卡開頭、完整分鏡腳本表與「### 純口說稿」），確保整段節奏順暢且符合我的口語風格！`;
-          sendConversationTurn(prompt, `✨ 正在用「備選 ${idx + 1}」重新撰寫 Reels 腳本與口說稿...`);
+          const isBoth = state.platform === '兩個都要';
+          const prompt = isBoth
+            ? `我要選擇第 ${idx + 1} 個開頭鉤子備選：「${hookText}」。請直接用這個開頭重新撰寫完整的「Reels 腳本」（包含更新後的企劃卡開頭、完整分鏡腳本表、「### 純口說稿」、拍攝清單、發文文案＋hashtag 與「### 另外 3 個開頭鉤子備選」），並且務必完整保留原本的「Threads 脆文（3 個版本與串文）」、品牌需求對照表與待確認清單，完整輸出一份，不要把脆文刪掉！標題不要寫模組 A 或模組 B，直接寫「Reels 腳本」與「Threads 脆文」。`
+            : `我要選擇第 ${idx + 1} 個開頭鉤子備選：「${hookText}」。請直接用這個開頭重新撰寫完整的「Reels 腳本」（包含更新後的企劃卡開頭、完整分鏡腳本表、「### 純口說稿」、拍攝清單、發文文案＋hashtag 與「### 另外 3 個開頭鉤子備選」），確保整段節奏順暢且符合我的口語風格！標題不要寫模組 A，直接寫「Reels 腳本」。`;
+          sendConversationTurn(
+            prompt,
+            isBoth
+              ? `✨ 正在用「備選 ${idx + 1}」重寫 Reels 腳本並完整保留 Threads 脆文...`
+              : `✨ 正在用「備選 ${idx + 1}」重新撰寫 Reels 腳本與口說稿...`
+          );
         });
         btnWrap.appendChild(btn);
         li.appendChild(btnWrap);
@@ -1486,6 +1497,7 @@
       const resultCard = document.getElementById('resultCard');
       const resultContent = document.getElementById('resultContent');
       const usedModelBadge = document.getElementById('usedModelBadge');
+      const copyResultBtn = document.getElementById('copyResultBtn');
 
       const { cleanText, questions } = extractQuestionsFromResponse(rawText);
       state.lastRawOutput = cleanText;
@@ -1502,8 +1514,13 @@
 
       if (questions.length > 0) {
         document.getElementById('voiceoverCard')?.classList.add('hidden');
+        if (copyResultBtn) copyResultBtn.classList.add('hidden');
       } else {
         extractAndRenderVoiceover(cleanText, resultContent);
+        // Reels 僅保留「單獨口說稿」的一鍵複製鍵；寫脆文或兩個都要時才顯示全文複製鍵
+        if (copyResultBtn) {
+          copyResultBtn.classList.toggle('hidden', state.platform === 'Reels 腳本');
+        }
       }
 
       renderDynamicQuestionFields(questions);
