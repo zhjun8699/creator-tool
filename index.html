@@ -120,105 +120,103 @@
       top: 3px;
       left: 3px;
       transition: transform 0.2s ease;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
     }
     .toggle-track.active .toggle-thumb {
       transform: translateX(20px);
     }
 
-    /* Markdown 渲染樣式（嚴格控制手機版寬度不溢出） */
-    .markdown-body {
-      font-size: 0.92rem;
+    /* Markdown 輸出排版優化（嚴格限制不超出手機寬度） */
+    .md-output {
+      font-size: 14px;
       line-height: 1.7;
       color: #3C2F28;
       word-break: break-word;
       overflow-wrap: anywhere;
     }
-    .markdown-body h1,
-    .markdown-body h2,
-    .markdown-body h3 {
+    .md-output h1, .md-output h2, .md-output h3, .md-output h4 {
       font-weight: 700;
       color: #3C2F28;
       margin-top: 1.15em;
-      margin-bottom: 0.5em;
+      margin-bottom: 0.45em;
       line-height: 1.4;
     }
-    .markdown-body h1 { font-size: 1.15rem; }
-    .markdown-body h2 {
-      font-size: 1.04rem;
-      padding-bottom: 0.3rem;
-      border-bottom: 1.5px solid #E8DDD0;
-    }
-    .markdown-body h3 {
-      font-size: 0.96rem;
-      color: #8C6244;
-    }
-    .markdown-body p {
-      margin-bottom: 0.72em;
-    }
-    .markdown-body ul,
-    .markdown-body ol {
+    .md-output h1 { font-size: 1.2rem; border-bottom: 1.5px solid #EFE4D6; padding-bottom: 0.3rem; }
+    .md-output h2 { font-size: 1.08rem; color: #8C6244; }
+    .md-output h3 { font-size: 0.98rem; }
+    .md-output p { margin-bottom: 0.65em; }
+    .md-output ul, .md-output ol {
       padding-left: 1.25rem;
       margin-bottom: 0.75em;
     }
-    .markdown-body ul { list-style-type: disc; }
-    .markdown-body ol { list-style-type: decimal; }
-    .markdown-body li { margin-bottom: 0.32em; }
-    .markdown-body strong {
-      color: #2B1F19;
-      font-weight: 700;
-    }
-    .markdown-body blockquote {
+    .md-output ul { list-style-type: disc; }
+    .md-output ol { list-style-type: decimal; }
+    .md-output li { margin-bottom: 0.35em; }
+    .md-output strong { color: #2E231D; font-weight: 700; }
+    .md-output blockquote {
       border-left: 3px solid #C89F7B;
       background-color: #FAF6F1;
-      padding: 0.6rem 0.85rem;
-      border-radius: 0.65rem;
-      margin: 0.75em 0;
-      color: #5C493F;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 0.75rem 0.75rem 0;
+      margin: 0.75rem 0;
+      color: #5C4B41;
     }
-    .markdown-body hr {
-      border: none;
+    .md-output hr {
+      border: 0;
       border-top: 1px dashed #DFD3C5;
       margin: 1rem 0;
     }
-    .markdown-body code {
-      background-color: #F2E8DC;
+    .md-output code {
+      background-color: #F4ECE1;
+      color: #7D5338;
       padding: 0.1rem 0.35rem;
       border-radius: 0.35rem;
       font-size: 0.85em;
     }
-    /* 分鏡表橫向捲動容器，防止撐破手機螢幕 */
-    .table-scroll-wrap {
+    .md-output pre {
+      background-color: #F6EFE6;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      margin-bottom: 0.75rem;
+    }
+    .md-output pre code {
+      background: transparent;
+      padding: 0;
+    }
+
+    /* 分鏡表橫向捲動容器 */
+    .table-scroll {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      margin: 0.8rem 0;
+      margin: 0.75rem 0;
+      border-radius: 0.75rem;
       border: 1px solid #E8DDD0;
-      border-radius: 0.85rem;
-      background-color: #FFFFFF;
+      background: #FFFFFF;
     }
-    .markdown-body table {
+    .table-scroll table {
       width: 100%;
-      min-width: 520px;
+      min-width: 460px;
       border-collapse: collapse;
-      font-size: 0.82rem;
-      line-height: 1.55;
+      font-size: 13px;
     }
-    .markdown-body th {
-      background-color: #F2E8DC;
+    .table-scroll th {
+      background-color: #F4EAE0;
       color: #3C2F28;
-      font-weight: 700;
+      font-weight: 600;
       text-align: left;
       padding: 0.55rem 0.65rem;
-      border-bottom: 1px solid #E8DDD0;
+      border-bottom: 1px solid #E5D6C5;
       white-space: nowrap;
     }
-    .markdown-body td {
+    .table-scroll td {
       padding: 0.55rem 0.65rem;
-      border-bottom: 1px solid #F2E8DC;
+      border-bottom: 1px solid #F0E6DA;
       vertical-align: top;
     }
-    .markdown-body tr:last-child td {
+    .table-scroll tr:last-child td {
       border-bottom: none;
     }
 
@@ -227,1037 +225,954 @@
       0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
       40% { transform: scale(1); opacity: 1; }
     }
-    .dot-1 { animation: bounceDot 1.2s infinite ease-in-out 0s; }
-    .dot-2 { animation: bounceDot 1.2s infinite ease-in-out 0.2s; }
-    .dot-3 { animation: bounceDot 1.2s infinite ease-in-out 0.4s; }
+    .dot-1 { animation: bounceDot 1.2s infinite 0s; }
+    .dot-2 { animation: bounceDot 1.2s infinite 0.2s; }
+    .dot-3 { animation: bounceDot 1.2s infinite 0.4s; }
   </style>
 </head>
 <body class="font-sans antialiased">
 
-  <!-- 手機版主框架 -->
-  <div class="app-shell shadow-2xl flex flex-col">
+  <!-- 手機版主容器 -->
+  <div class="app-shell shadow-soft flex flex-col pb-10">
 
-    <!-- 頂部固定導覽列 -->
+    <!-- 頂部導覽列 -->
     <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-borderSoft px-4 py-3.5 flex items-center justify-between gap-2">
       <div class="min-w-0">
-        <h1 class="text-lg font-bold tracking-tight text-coffee leading-tight truncate">
-          自媒體創作工具
-        </h1>
-        <p class="text-xs font-medium text-mocha mt-0.5 truncate">
-          made by @chun._.1997
-        </p>
+        <h1 class="text-lg font-bold tracking-tight text-coffee leading-tight truncate">自媒體創作工具</h1>
+        <p class="text-[11px] font-medium text-mocha/80 tracking-wide mt-0.5">made by @chun._.1997</p>
       </div>
-
-      <!-- API 狀態與設定按鈕 -->
-      <button
-        id="openSettingsBtn"
-        type="button"
-        class="flex items-center gap-1.5 bg-card border border-borderSoft hover:border-caramel active:scale-95 transition-all rounded-full px-3 py-1.5 shadow-sm shrink-0 max-w-[165px]"
-        aria-label="開啟 API 金鑰設定"
-      >
-        <span id="apiStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-        <span id="apiStatusText" class="text-xs font-medium text-coffee truncate">未綁定</span>
-        <svg class="w-4 h-4 text-mocha shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
+      <button id="openApiModalBtn" type="button"
+        class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-borderSoft text-xs font-semibold text-coffee shadow-sm active:scale-95 transition">
+        <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>API 設定</span>
       </button>
     </header>
 
     <!-- 主內容區 -->
-    <main class="flex-1 px-4 py-4 space-y-4 pb-10">
+    <main class="px-4 pt-4 space-y-4 flex-1">
 
-      <!-- 未綁定 API 提醒條 -->
-      <div
-        id="apiWarningBanner"
-        class="hidden bg-milkTea border border-caramel/50 rounded-2xl p-3.5 flex items-center justify-between gap-3"
-      >
-        <div class="text-xs text-coffee leading-relaxed">
-          <span class="font-bold">尚未綁定 Gemini API 金鑰</span><br />
-          請先設定你的金鑰（相容多種模型），即可開始產出專屬腳本與脆文。
-        </div>
-        <button
-          id="bannerBindBtn"
-          type="button"
-          class="bg-latte hover:bg-latteDark text-white text-xs font-semibold px-3.5 py-2 rounded-xl shrink-0 active:scale-95 transition-all"
-        >
-          立即綁定
-        </button>
-      </div>
+      <!-- 創作需求表單卡片 -->
+      <section class="bg-white rounded-3xl border border-borderSoft shadow-soft p-4 space-y-4">
 
-      <!-- 創作需求輸入卡片 -->
-      <section class="bg-card border border-borderSoft rounded-3xl p-4 shadow-soft space-y-4">
-
-        <!-- 1. 生成模式 -->
-        <div class="space-y-2">
-          <label class="block text-xs font-semibold text-mocha tracking-wide">
-            1. 這次要生成哪一種？
-          </label>
-          <div id="modeGroup" class="grid grid-cols-3 gap-2">
-            <button type="button" data-value="寫 Reels" class="mode-pill py-2.5 px-2 rounded-2xl text-xs font-semibold border border-borderSoft bg-cream text-mocha transition-all active:scale-95">
+        <!-- 1. 產出平台選擇 -->
+        <div>
+          <label class="block text-xs font-bold text-mocha mb-2">1. 這次要寫哪一種？</label>
+          <div class="grid grid-cols-3 gap-2" id="platformGroup">
+            <button type="button" data-value="Reels 腳本"
+              class="pill-btn platform-btn py-2.5 px-2 rounded-2xl text-xs font-semibold border transition text-center bg-milkTea/50 border-borderSoft text-mocha">
               🎬 寫 Reels
             </button>
-            <button type="button" data-value="寫脆文" class="mode-pill py-2.5 px-2 rounded-2xl text-xs font-semibold border border-borderSoft bg-cream text-mocha transition-all active:scale-95">
+            <button type="button" data-value="Threads 脆文"
+              class="pill-btn platform-btn py-2.5 px-2 rounded-2xl text-xs font-semibold border transition text-center bg-milkTea/50 border-borderSoft text-mocha">
               🧵 寫脆文
             </button>
-            <button type="button" data-value="兩個都要" class="mode-pill py-2.5 px-2 rounded-2xl text-xs font-semibold border border-latte bg-latte text-white shadow-pill transition-all active:scale-95">
+            <button type="button" data-value="兩個都要"
+              class="pill-btn platform-btn py-2.5 px-2 rounded-2xl text-xs font-semibold border transition text-center bg-latte text-white border-latte shadow-pill">
               ✨ 兩個都要
             </button>
           </div>
         </div>
 
         <!-- 2. 內容類型 -->
-        <div class="space-y-2">
-          <label class="block text-xs font-semibold text-mocha tracking-wide">
-            2. 內容類型
+        <div>
+          <label class="block text-xs font-bold text-mocha mb-2">2. 內容類型</label>
+          <div class="grid grid-cols-4 gap-1.5" id="categoryGroup">
+            <button type="button" data-value="美食"
+              class="pill-btn category-btn py-2.5 px-1 rounded-2xl text-xs font-semibold border transition text-center bg-latte text-white border-latte shadow-pill">
+              🍜 美食
+            </button>
+            <button type="button" data-value="旅遊"
+              class="pill-btn category-btn py-2.5 px-1 rounded-2xl text-xs font-semibold border transition text-center bg-milkTea/50 border-borderSoft text-mocha">
+              ✈️ 旅遊
+            </button>
+            <button type="button" data-value="商品開箱"
+              class="pill-btn category-btn py-2.5 px-1 rounded-2xl text-xs font-semibold border transition text-center bg-milkTea/50 border-borderSoft text-mocha">
+              📦 開箱
+            </button>
+            <button type="button" data-value="賣貨（團購／導購）"
+              class="pill-btn category-btn py-2.5 px-1 rounded-2xl text-xs font-semibold border transition text-center bg-milkTea/50 border-borderSoft text-mocha">
+              🛍️ 賣貨
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. 產品或店家名稱（AI 階段 1 搜尋關鍵字） -->
+        <div>
+          <label for="subjectNameInput" class="block text-xs font-bold text-mocha mb-1.5">
+            3. 產品或店家名稱 <span class="text-latte">*</span>
           </label>
-        <!-- 3. 產品／店家名稱 -->
-        <div class="space-y-1.5">
-          <label for="targetNameInput" class="block text-xs font-semibold text-mocha tracking-wide">
-            3. 產品／店家名稱 <span class="text-rose-500">*</span>
-          </label>
-          <input
-            id="targetNameInput"
-            type="text"
-            placeholder="例：台中西區 某某拉麵、Dyson V12 吸塵器、某某牌膠原蛋白..."
-            class="w-full bg-cream border border-borderSoft focus:border-latte focus:bg-white focus:outline-none rounded-2xl px-3.5 py-2.5 text-sm text-coffee placeholder:text-mocha/50 transition-colors"
-          />
-          <p class="text-[11px] text-mocha/80">
-            🔍 AI 會先上網搜尋此商品／店家的販售項目、特色與網路評價，再進行撰寫
+          <input id="subjectNameInput" type="text"
+            placeholder="例：HTC VIVE Eagle、屋馬燒肉中港店、某牌小沙發清洗機..."
+            class="w-full rounded-2xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-coffee placeholder:text-mocha/45 focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition" />
+          <p class="text-[11px] text-mocha/70 mt-1">
+            AI 會先上網搜尋此商品特色／店家菜單與真實評價，分析完再開始寫。
           </p>
         </div>
 
-        <!-- 4. 你的真實體驗 -->
-        <div class="space-y-1.5">
-          <label for="experienceInput" class="block text-xs font-semibold text-mocha tracking-wide">
-            4. 你的真實體驗（一句話也行，讓內容更有你的靈魂）
+        <!-- 4. 蓋文的真實體驗 -->
+        <div>
+          <label for="experienceInput" class="block text-xs font-bold text-mocha mb-1.5">
+            4. 你的真實體驗／想切入的角度 <span class="font-normal text-mocha/60">(一句話也行，留空則由 AI 先問關鍵問題)</span>
           </label>
-          <textarea
-            id="experienceInput"
-            rows="3"
-            placeholder="例：下班累到爆去吃，湯頭超濃但不死鹹，叉燒厚到很扯，缺點是假日要排半小時..."
-            class="w-full bg-cream border border-borderSoft focus:border-latte focus:bg-white focus:outline-none rounded-2xl p-3 text-sm text-coffee placeholder:text-mocha/50 transition-colors resize-none"
-          ></textarea>
+          <textarea id="experienceInput" rows="3"
+            placeholder="例：戴上去看電影超像包場、但戴久鼻樑有點壓痕；或：下班超累來吃覺得湯頭很濃但不適合怕油的人..."
+            class="w-full rounded-2xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-coffee placeholder:text-mocha/45 focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition resize-none"></textarea>
         </div>
 
-        <!-- 5. 價格／活動／連結 -->
-        <div class="space-y-1.5">
-          <label for="promoInput" class="block text-xs font-semibold text-mocha tracking-wide">
-            5. 價格／活動／連結（選填，沒有可留空）
+        <!-- 5. 價格 / 活動 / 連結 / 指定秒數 -->
+        <div>
+          <label for="promoInput" class="block text-xs font-bold text-mocha mb-1.5">
+            5. 價格／活動檔期／連結／指定秒數 <span class="font-normal text-mocha/60">(選填)</span>
           </label>
-          <input
-            id="promoInput"
-            type="text"
-            placeholder="例：一碗 $280、團購價 $799 到週日、連結放留言"
-            class="w-full bg-cream border border-borderSoft focus:border-latte focus:bg-white focus:outline-none rounded-2xl px-3.5 py-2.5 text-sm text-coffee placeholder:text-mocha/50 transition-colors"
-          />
+          <input id="promoInput" type="text"
+            placeholder="例：團購價 $1,980 到週日、Reels 45 秒、無連結..."
+            class="w-full rounded-2xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-coffee placeholder:text-mocha/45 focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition" />
         </div>
 
-        <!-- 5. 業配合作開關 -->
-        <div class="pt-1 border-t border-borderSoft/70">
-          <div class="flex items-center justify-between py-1 gap-2">
+        <!-- 6. 情緒與引擎偏好 -->
+        <div>
+          <label for="engineSelect" class="block text-xs font-bold text-mocha mb-1.5">
+            6. 想用的情緒或脆文引擎 <span class="font-normal text-mocha/60">(選填)</span>
+          </label>
+          <select id="engineSelect"
+            class="w-full rounded-2xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-coffee focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition">
+            <option value="隨機（依內容自動挑選最合適的情緒與引擎）">🎲 隨機（讓 AI 自動挑選最佳組合）</option>
+            <option value="跟風驗證型（先自貶再反轉）">🔥 跟風驗證型（先自貶再反轉）</option>
+            <option value="身邊人反轉型（對話體嫌棄變真香）">💬 身邊人反轉型（對話體嫌棄變真香）</option>
+            <option value="生活場景型（痛點共鳴＋解法）">🏠 生活場景型（痛點共鳴＋解法）</option>
+            <option value="資訊差型（我知道你不知道的事）">💡 資訊差型（特賣／隱藏版／先別原價買）</option>
+            <option value="反差＋真實感（主動講缺點建立信任）">⚡ 反差＋真實感（主動講缺點建立信任）</option>
+            <option value="好奇＋利益（開頭懸疑＋高 CP 值）">🎁 好奇＋利益（開頭懸疑＋高 CP 值）</option>
+          </select>
+        </div>
+
+        <!-- 7. 業配合作區塊（圖二樣式：卡片＋上傳＋三欄位） -->
+        <div class="pt-2 border-t border-borderSoft/80">
+          <div class="flex items-center justify-between gap-2 py-1">
             <div>
-              <span class="text-sm font-semibold text-coffee">這篇是業配合作（需嚴格遵守品牌規範）</span>
-              <p class="text-xs text-mocha mt-0.5">可上傳品牌 Brief 圖片／PDF／Word 或手動補充</p>
+              <span class="text-xs font-bold text-coffee">這篇是業配合作（需嚴格遵守品牌規範）</span>
+              <p class="text-[11px] text-mocha/70 mt-0.5">可上傳品牌 Brief 圖片／PDF／Word 或手動補充</p>
             </div>
             <div id="sponsorToggle" class="toggle-track" role="switch" aria-checked="false" tabindex="0">
               <div class="toggle-thumb"></div>
             </div>
           </div>
 
-          <!-- 品牌需求折疊區 -->
-          <div id="sponsorSection" class="collapse-content">
-            <div class="collapse-inner">
-              <div class="mt-3 p-3.5 bg-cream/80 border border-borderSoft rounded-2xl space-y-3.5">
-                <!-- 多模態檔案與圖片上傳區 -->
-                <div class="space-y-2">
-                  <label class="block text-xs font-semibold text-latte">
-                    📎 上傳業配規範檔案或圖片（支援多檔）
-                  </label>
-                  <div
-                    id="dropZone"
-                    class="relative border-2 border-dashed border-caramel/60 hover:border-latte bg-white/80 rounded-2xl p-4 text-center cursor-pointer transition-colors"
-                  >
-                    <input
-                      id="briefFileInput"
-                      type="file"
-                      multiple
-                      accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,.docx,.txt,.md"
-                      class="hidden"
-                    />
-                    <div class="space-y-1 pointer-events-none">
-                      <div class="text-xl">📄🖼️</div>
-                      <p class="text-xs font-semibold text-coffee">點擊選擇或拖曳檔案至此</p>
-                      <p class="text-[11px] text-mocha">支援圖片 (JPG/PNG/WEBP)、PDF、Word (.docx)、TXT</p>
-                    </div>
+          <div id="sponsorCollapse" class="collapse-content">
+            <div class="collapse-inner pt-3">
+              <div class="rounded-2xl bg-cream/80 border border-borderSoft p-3.5 space-y-3">
+                <!-- 檔案/圖片上傳區 -->
+                <div>
+                  <label class="block text-xs font-semibold text-latteDark mb-2">📎 上傳業配規範檔案或圖片（支援多檔）</label>
+                  <div id="uploadDropzone"
+                    class="rounded-2xl border-2 border-dashed border-caramel/65 bg-white/85 p-4 text-center cursor-pointer hover:bg-milkTea/30 transition">
+                    <input id="sponsorFileInput" type="file" multiple
+                      accept="image/*,.pdf,.doc,.docx,.txt,.md"
+                      class="hidden" />
+                    <div class="text-2xl mb-1">📄 🖼️</div>
+                    <p class="text-xs font-bold text-coffee">點擊選擇或拖曳檔案至此</p>
+                    <p class="text-[11px] text-mocha/70 mt-0.5">支援圖片 (JPG/PNG/WEBP)、PDF、Word (.docx)、TXT</p>
                   </div>
-
                   <!-- 已上傳檔案預覽清單 -->
-                  <div id="filePreviewList" class="space-y-2 hidden"></div>
-
-                  <p class="text-[11px] text-mocha bg-milkTea/70 rounded-xl px-3 py-2 leading-relaxed">
-                    💡 三階段作業：AI 會先搜尋分析商品／店家，再完整閱讀所有業配圖片與規範，確認無誤後才開始創作。
-                  </p>
+                  <div id="filePreviewList" class="mt-2.5 space-y-2 hidden"></div>
                 </div>
 
-                <!-- 手動補充品牌需求 -->
-                <div class="pt-1 border-t border-borderSoft/70 space-y-2.5">
-                  <div>
-                    <label for="briefMust" class="block text-xs font-semibold text-latte mb-1">
-                      手動補充：必講重點（賣點、話術、@帳號、hashtag、折扣碼、檔期）
-                    </label>
-                    <textarea
-                      id="briefMust"
-                      rows="2"
-                      placeholder="有上傳檔案可留空，或在此補充額外必講需求..."
-                      class="w-full bg-white border border-borderSoft focus:border-latte focus:outline-none rounded-xl p-2.5 text-xs text-coffee placeholder:text-mocha/50"
-                    ></textarea>
-                  </div>
-                  <div>
-                    <label for="briefForbidden" class="block text-xs font-semibold text-latte mb-1">
-                      禁講內容（不能說的詞、不能比較的對象）
-                    </label>
-                    <input
-                      id="briefForbidden"
-                      type="text"
-                      placeholder="例：不可提競品名稱、不可說第一名..."
-                      class="w-full bg-white border border-borderSoft focus:border-latte focus:outline-none rounded-xl p-2.5 text-xs text-coffee placeholder:text-mocha/50"
-                    />
-                  </div>
-                  <div>
-                    <label for="briefClaims" class="block text-xs font-semibold text-latte mb-1">
-                      宣稱限制（功效、數字、排名規範）
-                    </label>
-                    <input
-                      id="briefClaims"
-                      type="text"
-                      placeholder="例：保健食品不可宣稱療效..."
-                      class="w-full bg-white border border-borderSoft focus:border-latte focus:outline-none rounded-xl p-2.5 text-xs text-coffee placeholder:text-mocha/50"
-                    />
-                  </div>
+                <!-- 兩階段作業提示條 -->
+                <div class="rounded-xl bg-milkTea/60 px-3 py-2 text-[11px] text-mocha leading-relaxed">
+                  💡 兩階段作業：上傳後 AI 會先完整閱讀所有圖片與檔案並產出「規範解析清單」，確認無遺漏後再開始創作。
+                </div>
+
+                <!-- 手動補充：必講重點 -->
+                <div>
+                  <label for="sponsorMustInput" class="block text-xs font-semibold text-mocha mb-1.5">
+                    手動補充：必講重點（賣點、話術、@帳號、hashtag、折扣碼、檔期）
+                  </label>
+                  <textarea id="sponsorMustInput" rows="2"
+                    placeholder="有上傳檔案可留空，或在此補充額外必講需求..."
+                    class="w-full rounded-xl bg-white border border-borderSoft px-3 py-2 text-sm text-coffee placeholder:text-mocha/45 focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition resize-none"></textarea>
+                </div>
+
+                <!-- 禁講內容 -->
+                <div>
+                  <label for="sponsorBanInput" class="block text-xs font-semibold text-mocha mb-1.5">
+                    禁講內容（不能說的詞、不能比較的對象）
+                  </label>
+                  <input id="sponsorBanInput" type="text"
+                    placeholder="例：不可提競品名稱、不可說第一名..."
+                    class="w-full rounded-xl bg-white border border-borderSoft px-3 py-2 text-sm text-coffee placeholder:text-mocha/45 focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition" />
+                </div>
+
+                <!-- 宣稱限制 -->
+                <div>
+                  <label for="sponsorClaimInput" class="block text-xs font-semibold text-mocha mb-1.5">
+                    宣稱限制（功效、數字、排名規範）
+                  </label>
+                  <input id="sponsorClaimInput" type="text"
+                    placeholder="例：保健食品不可宣稱療效..."
+                    class="w-full rounded-xl bg-white border border-borderSoft px-3 py-2 text-sm text-coffee placeholder:text-mocha/45 focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition" />
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 6. 進階設定（可折疊） -->
-        <div class="pt-1 border-t border-borderSoft/70">
-          <button
-            id="advancedToggleBtn"
-            type="button"
-            class="w-full flex items-center justify-between py-1 text-xs font-semibold text-mocha hover:text-coffee transition-colors"
-          >
-            <span>⚙️ 進階設定（情緒引擎、指定秒數）</span>
-            <svg id="advancedChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-
-          <div id="advancedSection" class="collapse-content">
-            <div class="collapse-inner">
-              <div class="mt-2.5 grid grid-cols-1 gap-2.5 bg-cream/70 border border-borderSoft rounded-2xl p-3">
-                <div>
-                  <label for="emotionInput" class="block text-xs font-semibold text-mocha mb-1">
-                    想用的情緒或脆文引擎（留空則隨機輪換）
-                  </label>
-                  <input
-                    id="emotionInput"
-                    type="text"
-                    placeholder="例：反差、身邊人反轉型、跟風驗證型、資訊差型"
-                    class="w-full bg-white border border-borderSoft focus:border-latte focus:outline-none rounded-xl p-2.5 text-xs text-coffee placeholder:text-mocha/50"
-                  />
-                </div>
-                <div>
-                  <label for="durationInput" class="block text-xs font-semibold text-mocha mb-1">
-                    Reels 指定秒數（預設 30–60 秒）
-                  </label>
-                  <input
-                    id="durationInput"
-                    type="text"
-                    placeholder="例：30 秒、45 秒、60 秒"
-                    class="w-full bg-white border border-borderSoft focus:border-latte focus:outline-none rounded-xl p-2.5 text-xs text-coffee placeholder:text-mocha/50"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 主行動按鈕 -->
-        <button
-          id="generateBtn"
-          type="button"
-          class="w-full bg-latte hover:bg-latteDark active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm py-3.5 rounded-2xl shadow-pill transition-all flex items-center justify-center gap-2"
-        >
-          <span>✨ 立即生成專屬內容</span>
+        <!-- 主執行按鈕 -->
+        <button id="generateBtn" type="button"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-latte to-latteDark text-white font-bold text-sm shadow-pill active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <span>✨ 開始分析並生成</span>
         </button>
       </section>
 
-      <!-- 生成結果與多輪對話區 -->
-      <section id="resultArea" class="hidden space-y-3.5">
-
-        <!-- 結果標頭與工具列 -->
-        <div class="flex items-center justify-between px-1 gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <h2 class="text-sm font-bold text-coffee flex items-center gap-1.5 shrink-0">
-              <span>📝</span> 生成結果
-            </h2>
-            <span id="usedModelBadge" class="hidden text-[10px] font-medium text-mocha bg-milkTea border border-borderSoft rounded-full px-2 py-0.5 truncate"></span>
+      <!-- 三階段進度指示條（生成時與完成後顯示） -->
+      <section id="workflowStepper" class="hidden bg-white rounded-3xl border border-borderSoft shadow-soft px-4 py-3">
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div id="step1Badge" class="rounded-2xl py-2 px-1 bg-milkTea/50 border border-borderSoft transition">
+            <div class="text-[11px] font-bold text-mocha">1. 分析商品/店家</div>
+            <div id="step1Status" class="text-[10px] text-mocha/70 mt-0.5">等待中</div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button
-              id="copyLatestBtn"
-              type="button"
-              class="bg-card hover:bg-milkTea border border-borderSoft active:scale-95 text-coffee text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm transition-all flex items-center gap-1"
-            >
-              <span>📋</span> 複製全文
+          <div id="step2Badge" class="rounded-2xl py-2 px-1 bg-milkTea/50 border border-borderSoft transition">
+            <div class="text-[11px] font-bold text-mocha">2. 確認業配規範</div>
+            <div id="step2Status" class="text-[10px] text-mocha/70 mt-0.5">等待中</div>
+          </div>
+          <div id="step3Badge" class="rounded-2xl py-2 px-1 bg-milkTea/50 border border-borderSoft transition">
+            <div class="text-[11px] font-bold text-mocha">3. 產出內容</div>
+            <div id="step3Status" class="text-[10px] text-mocha/70 mt-0.5">等待中</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 載入狀態卡片 -->
+      <section id="loadingCard" class="hidden bg-white rounded-3xl border border-borderSoft shadow-soft p-5 text-center space-y-2.5">
+        <div class="flex items-center justify-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-latte dot-1"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-latte dot-2"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-latte dot-3"></span>
+        </div>
+        <p id="loadingText" class="text-xs font-semibold text-coffee">正在為你分析商品與撰寫內容...</p>
+      </section>
+
+      <!-- 階段 1：商品／店家網路搜尋分析卡片（可收合） -->
+      <section id="stage1Card" class="hidden bg-white rounded-3xl border border-borderSoft shadow-soft overflow-hidden">
+        <button id="stage1ToggleBtn" type="button"
+          class="w-full px-4 py-3 flex items-center justify-between text-left bg-milkTea/40 hover:bg-milkTea/60 transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-sm">🔍</span>
+            <span class="text-xs font-bold text-coffee truncate">階段 1：商品／店家搜尋與評價分析</span>
+          </div>
+          <span id="stage1Arrow" class="text-xs font-bold text-mocha transition-transform">▼</span>
+        </button>
+        <div id="stage1Collapse" class="collapse-content">
+          <div class="collapse-inner">
+            <div id="stage1Content" class="p-4 md-output border-t border-borderSoft/70"></div>
+            <div id="stage1Sources" class="px-4 pb-4 hidden">
+              <p class="text-[11px] font-bold text-mocha mb-1.5">🌐 搜尋參考來源：</p>
+              <div id="stage1SourceLinks" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 階段 2：業配規範解析卡片（可收合，業配時顯示） -->
+      <section id="stage2Card" class="hidden bg-white rounded-3xl border border-borderSoft shadow-soft overflow-hidden">
+        <button id="stage2ToggleBtn" type="button"
+          class="w-full px-4 py-3 flex items-center justify-between text-left bg-amber-50/80 hover:bg-amber-50 transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-sm">📋</span>
+            <span class="text-xs font-bold text-coffee truncate">階段 2：業配檔案完整閱讀與規範核對</span>
+          </div>
+          <span id="stage2Arrow" class="text-xs font-bold text-mocha transition-transform">▼</span>
+        </button>
+        <div id="stage2Collapse" class="collapse-content">
+          <div class="collapse-inner">
+            <div id="stage2Content" class="p-4 md-output border-t border-borderSoft/70"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 階段 3：最終生成結果（或 AI 提問）卡片 -->
+      <section id="resultCard" class="hidden bg-white rounded-3xl border border-borderSoft shadow-soft overflow-hidden">
+        <div class="px-4 py-3 bg-cream/90 border-b border-borderSoft flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="resultTitleIcon" class="text-sm">📝</span>
+            <span id="resultTitleText" class="text-xs font-bold text-coffee truncate">生成結果</span>
+            <span id="usedModelBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-milkTea text-mocha truncate max-w-[130px]"></span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="copyResultBtn" type="button"
+              class="px-2.5 py-1.5 rounded-xl bg-white border border-borderSoft text-[11px] font-semibold text-coffee active:scale-95 transition">
+              📋 複製
             </button>
-            <button
-              id="resetChatBtn"
-              type="button"
-              class="bg-card hover:bg-milkTea border border-borderSoft active:scale-95 text-mocha text-xs font-semibold px-2.5 py-1.5 rounded-xl shadow-sm transition-all"
-              title="清除目前對話"
-            >
+            <button id="clearResultBtn" type="button"
+              class="px-2.5 py-1.5 rounded-xl bg-white border border-borderSoft text-[11px] font-semibold text-mocha active:scale-95 transition">
               清空
             </button>
           </div>
         </div>
+        <div id="resultContent" class="p-4 md-output"></div>
+      </section>
 
-        <!-- 三階段執行進度條 -->
-        <div id="pipelineStepper" class="bg-card border border-borderSoft rounded-2xl px-3 py-2.5 shadow-sm">
-          <div class="grid grid-cols-3 gap-1.5 text-center">
-            <div id="step1Badge" class="rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-cream text-mocha transition-all">
-              1. 分析商品/店家
-            </div>
-            <div id="step2Badge" class="rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-cream text-mocha transition-all">
-              2. 確認業配規範
-            </div>
-            <div id="step3Badge" class="rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-cream text-mocha transition-all">
-              3. 給出內容
-            </div>
+      <!-- 單獨口說稿專區（產出 Reels 腳本時自動顯示，方便提詞機一鍵複製） -->
+      <section id="voiceoverCard" class="hidden bg-white rounded-3xl border border-borderSoft shadow-soft overflow-hidden">
+        <div class="px-4 py-3 bg-milkTea/45 border-b border-borderSoft flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-sm">🎙️</span>
+            <span class="text-xs font-bold text-coffee truncate">單獨口說稿（提詞機專用）</span>
           </div>
-        </div>
-
-        <!-- 階段 1：商品／店家網路搜尋與深度分析（可收合卡片） -->
-        <div id="researchCard" class="hidden bg-card border border-caramel/60 rounded-3xl overflow-hidden shadow-soft">
-          <button
-            id="researchToggle"
-            type="button"
-            class="w-full px-4 py-3 bg-milkTea/70 flex items-center justify-between text-left gap-2"
-          >
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-sm">🔍</span>
-              <span class="text-xs font-bold text-coffee truncate">階段 1：商品／店家網路搜尋與深度分析</span>
-            </div>
-            <svg id="researchChevron" class="w-4 h-4 text-mocha transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
+          <button id="copyVoiceoverBtn" type="button"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-latte text-white text-[11px] font-bold shadow-sm active:scale-95 transition">
+            📋 一鍵複製口說稿
           </button>
-          <div id="researchBody" class="collapse-content">
-            <div class="collapse-inner">
-              <div id="researchContent" class="p-4 markdown-body border-t border-borderSoft text-xs"></div>
-              <div id="researchSources" class="hidden px-4 pb-3.5 pt-1 border-t border-borderSoft/60 space-y-1.5"></div>
-            </div>
+        </div>
+        <div id="voiceoverContent" class="p-4 text-sm leading-relaxed text-coffee whitespace-pre-wrap select-all"></div>
+      </section>
+
+      <!-- 動態問答卡片：平時隱藏，只有當 AI 提出問題時才出現，AI 問幾題就長幾個欄位 -->
+      <section id="dynamicQuestionsCard" class="hidden bg-white rounded-3xl border-2 border-latte/50 shadow-soft p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-bold text-coffee flex items-center gap-1.5">
+              <span>✍️ 請回答 AI 的問題</span>
+              <span id="questionCountBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-latte/15 text-latteDark font-bold"></span>
+            </h2>
+            <p class="text-[11px] text-mocha/75 mt-0.5">填完按下送出，AI 就會照你的真實體驗立刻出稿</p>
           </div>
         </div>
 
-        <!-- 階段 2：業配規範完整閱讀與確認（可收合卡片） -->
-        <div id="briefAnalysisCard" class="hidden bg-card border border-caramel/60 rounded-3xl overflow-hidden shadow-soft">
-          <button
-            id="briefAnalysisToggle"
-            type="button"
-            class="w-full px-4 py-3 bg-milkTea/70 flex items-center justify-between text-left gap-2"
-          >
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-sm">📋</span>
-              <span class="text-xs font-bold text-coffee truncate">階段 2：業配規範完整閱讀與確認</span>
-            </div>
-            <svg id="briefAnalysisChevron" class="w-4 h-4 text-mocha transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
+        <!-- 動態產生的「一題一欄」容器 -->
+        <div id="dynamicQuestionsContainer" class="space-y-3"></div>
+
+        <!-- 送出回答 / 略過直接出稿按鈕 -->
+        <div class="flex flex-col gap-2 pt-1">
+          <button id="submitAnswersBtn" type="button"
+            class="w-full py-3 rounded-2xl bg-gradient-to-r from-latte to-latteDark text-white font-bold text-xs shadow-pill active:scale-[0.98] transition">
+            ✨ 送出以上回答，開始生成完整內容
           </button>
-          <div id="briefAnalysisBody" class="collapse-content">
-            <div class="collapse-inner">
-              <div id="briefAnalysisContent" class="p-4 markdown-body border-t border-borderSoft text-xs"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 對話串容器 -->
-        <div id="chatThread" class="space-y-3"></div>
-
-        <!-- 載入中動畫卡片 -->
-        <div id="loadingCard" class="hidden bg-card border border-borderSoft rounded-3xl p-5 shadow-soft">
-          <div class="flex items-center gap-3">
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-latte dot-1"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-latte dot-2"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-latte dot-3"></span>
-            </div>
-            <p id="loadingText" class="text-xs font-medium text-mocha leading-relaxed">
-              正在用蓋文的語氣構思原創內容...
-            </p>
-          </div>
-        </div>
-
-        <!-- 快速微調與追問區 -->
-        <div id="refinePanel" class="hidden bg-card border border-borderSoft rounded-3xl p-4 shadow-soft space-y-3">
-          <p class="text-xs font-semibold text-mocha">
-            快速微調（記住你的改法，直接重寫）：
-          </p>
-
-          <!-- 快捷微調按鈕 -->
-          <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              data-prompt="太詳細，請幫我整篇重寫更精簡、節奏更快，不要解釋。"
-              class="quick-refine-btn bg-cream hover:bg-milkTea border border-borderSoft active:scale-95 text-coffee text-xs font-medium px-3 py-2 rounded-xl transition-all"
-            >
-              ✂️ 太詳細，精簡重寫
-            </button>
-            <button
-              type="button"
-              data-prompt="不夠口語，請直接整篇重寫，像我平常講話一樣自然口語，不要解釋。"
-              class="quick-refine-btn bg-cream hover:bg-milkTea border border-borderSoft active:scale-95 text-coffee text-xs font-medium px-3 py-2 rounded-xl transition-all"
-            >
-              🗣️ 再口語一點
-            </button>
-            <button
-              type="button"
-              data-prompt="幫我另外換 3 個不同情緒的全新原創開頭鉤子，不能用套路句。"
-              class="quick-refine-btn bg-cream hover:bg-milkTea border border-borderSoft active:scale-95 text-coffee text-xs font-medium px-3 py-2 rounded-xl transition-all"
-            >
-              🪝 換 3 個新鉤子
-            </button>
-            <button
-              type="button"
-              data-prompt="請加強檢查剛剛生成的內容：1. 是否 100% 符合所有業配規範（必講、禁講、標籤、宣稱限制）；2. 是否有任何句子太像廠商公版文案或網路抄襲感，若有請直接改寫成更原創的蓋文口語。"
-              class="quick-refine-btn bg-cream hover:bg-milkTea border border-borderSoft active:scale-95 text-coffee text-xs font-medium px-3 py-2 rounded-xl transition-all"
-            >
-              🛡️ 加強檢查業配規範與原創度
-            </button>
-          </div>
-
-          <!-- 自由追問輸入框 -->
-          <div class="flex items-end gap-2 pt-1">
-            <textarea
-              id="followUpInput"
-              rows="2"
-              placeholder="輸入補充資訊（例如價格、連結）或修改要求..."
-              class="flex-1 bg-cream border border-borderSoft focus:border-latte focus:bg-white focus:outline-none rounded-2xl p-2.5 text-sm text-coffee placeholder:text-mocha/50 resize-none"
-            ></textarea>
-            <button
-              id="sendFollowUpBtn"
-              type="button"
-              class="bg-latte hover:bg-latteDark active:scale-95 text-white font-semibold text-xs px-4 py-3 rounded-2xl shrink-0 transition-all"
-            >
-              送出
-            </button>
-          </div>
+          <button id="skipQuestionsBtn" type="button"
+            class="w-full py-2.5 rounded-2xl bg-milkTea/70 border border-borderSoft text-coffee font-semibold text-xs active:scale-[0.98] transition">
+            ⚡ 略過追問，先照網路資料直接出稿
+          </button>
         </div>
       </section>
-    </main>
 
-    <!-- 頁尾 -->
-    <footer class="px-4 py-4 text-center text-[11px] text-mocha/70 border-t border-borderSoft/60">
-      自媒體創作工具 · made by @chun._.1997<br />
-      API 金鑰僅安全存放於你的瀏覽器本機，不會上傳至任何第三方伺服器
-    </footer>
+      <!-- 微調與後續對話區（產出正式內容後顯示） -->
+      <section id="followUpCard" class="hidden bg-white rounded-3xl border border-borderSoft shadow-soft p-4 space-y-3">
+        <p class="text-xs font-bold text-mocha">快速微調（記住你的改法，直接整篇重寫）：</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-prompt="太詳細了，直接幫我精簡重寫整篇，節奏加快，保留核心賣點就好。"
+            class="quick-tweak-btn px-3 py-2 rounded-2xl bg-cream border border-borderSoft text-xs font-semibold text-coffee active:scale-95 transition">
+            ✂️ 太詳細，精簡重寫
+          </button>
+          <button type="button" data-prompt="不夠口語，幫我直接整篇重寫成我平常跟朋友講話的口語短句，不要任何書面語或廣告腔。"
+            class="quick-tweak-btn px-3 py-2 rounded-2xl bg-cream border border-borderSoft text-xs font-semibold text-coffee active:scale-95 transition">
+            🗣️ 再口語一點
+          </button>
+          <button type="button" data-prompt="幫我另外多給 3 個不同情緒切角的開頭鉤子備選（請用「### 另外 3 個開頭鉤子備選」為標題並用 1. 2. 3. 列出），不要套路句。"
+            class="quick-tweak-btn px-3 py-2 rounded-2xl bg-cream border border-borderSoft text-xs font-semibold text-coffee active:scale-95 transition">
+            🪝 換 3 個新鉤子
+          </button>
+          <button type="button" data-prompt="請重新嚴格檢查業配必講與禁講規範、真實原則，並確認每一句都是 100% 原創無抄襲或套路腔。"
+            class="quick-tweak-btn px-3 py-2 rounded-2xl bg-cream border border-borderSoft text-xs font-semibold text-coffee active:scale-95 transition">
+            🛡️ 檢查規範與原創度
+          </button>
+        </div>
+
+        <div class="flex items-end gap-2 pt-1">
+          <textarea id="followUpInput" rows="2"
+            placeholder="輸入其他修改要求或補充資訊..."
+            class="flex-1 rounded-2xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-coffee placeholder:text-mocha/45 focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition resize-none"></textarea>
+          <button id="sendFollowUpBtn" type="button"
+            class="shrink-0 px-4 py-3 rounded-2xl bg-latte text-white text-xs font-bold shadow-pill active:scale-95 transition">
+            送出
+          </button>
+        </div>
+      </section>
+
+    </main>
   </div>
 
-  <!-- API 金鑰設定彈窗 (Modal) -->
-  <div
-    id="settingsModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-coffee/45 backdrop-blur-xs p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle"
-  >
-    <div class="w-full max-w-[420px] bg-card border border-borderSoft rounded-3xl p-5 shadow-2xl space-y-4">
+  <!-- API 金鑰設定 Modal -->
+  <div id="apiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-coffee/45 backdrop-blur-xs p-4">
+    <div class="w-full max-w-[440px] bg-white rounded-3xl border border-borderSoft shadow-xl p-5 space-y-4 max-h-[90dvh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 id="modalTitle" class="text-base font-bold text-coffee">
-          🔑 綁定 Google Gemini API
-        </h3>
-        <button
-          id="closeSettingsBtn"
-          type="button"
-          class="w-8 h-8 rounded-full bg-cream hover:bg-milkTea flex items-center justify-center text-mocha font-bold transition-colors"
-          aria-label="關閉設定"
-        >
+        <h2 class="text-base font-bold text-coffee">⚙️ Google Gemini API 設定</h2>
+        <button id="closeApiModalBtn" type="button"
+          class="w-8 h-8 rounded-full bg-cream text-mocha font-bold flex items-center justify-center active:scale-95 transition">
           ✕
         </button>
       </div>
 
       <p class="text-xs text-mocha leading-relaxed">
-        請貼上你的 Google AI Studio API Key。金鑰只會儲存在此裝置的瀏覽器中，用於直接呼叫 Gemini 模型（遇到模型不支援或額度滿時將自動切換備援模型）。
+        金鑰僅儲存在你的手機瀏覽器（localStorage），不會上傳至任何第三方伺服器。若所選模型遇限流或 404，系統會自動切換備援模型。
       </p>
 
-      <!-- 金鑰輸入 -->
-      <div class="space-y-1.5">
-        <label for="apiKeyInput" class="block text-xs font-semibold text-mocha">
-          Gemini API Key
-        </label>
-        <div class="relative">
-          <input
-            id="apiKeyInput"
-            type="password"
-            autocomplete="off"
-            placeholder="AIzaSy..."
-            class="w-full bg-cream border border-borderSoft focus:border-latte focus:bg-white focus:outline-none rounded-xl py-2.5 pl-3 pr-14 text-sm text-coffee"
-          />
-          <button
-            id="toggleKeyVisibility"
-            type="button"
-            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-latte hover:text-latteDark px-1.5 py-1"
-          >
-            顯示
-          </button>
-        </div>
+      <!-- API Key 輸入 -->
+      <div>
+        <label for="apiKeyInput" class="block text-xs font-bold text-mocha mb-1.5">Gemini API Key</label>
+        <input id="apiKeyInput" type="password" placeholder="貼上 AIzaSy... 開頭的金鑰"
+          class="w-full rounded-2xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-coffee focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition" />
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
+          class="inline-block text-[11px] font-semibold text-latte underline mt-1.5">
+          👉 前往 Google AI Studio 免費申請金鑰
+        </a>
       </div>
 
-      <!-- 模型選擇（多模型相容＋自動偵測＋自訂模型） -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <label for="modelSelect" class="block text-xs font-semibold text-mocha">
-            選擇 AI 模型
-          </label>
-          <button
-            id="fetchModelsBtn"
-            type="button"
-            class="text-[11px] font-semibold text-latte hover:text-latteDark bg-milkTea hover:bg-borderSoft px-2.5 py-1 rounded-lg transition-all active:scale-95 flex items-center gap-1"
-          >
-            <span>🔄</span> 偵測並載入可用模型
+      <!-- 模型選擇 -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="modelSelect" class="text-xs font-bold text-mocha">偏好使用模型</label>
+          <button id="detectModelsBtn" type="button"
+            class="text-[11px] font-semibold text-latteDark bg-milkTea/70 px-2.5 py-1 rounded-full active:scale-95 transition">
+            🔍 偵測此金鑰可用模型
           </button>
         </div>
-        <select
-          id="modelSelect"
-          class="w-full bg-cream border border-borderSoft focus:border-latte focus:bg-white focus:outline-none rounded-xl py-2.5 px-3 text-sm text-coffee"
-        >
-          <option value="gemini-2.5-flash">gemini-2.5-flash（預設推薦）</option>
-          <option value="gemini-2.5-pro">gemini-2.5-pro（深度思考）</option>
-          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（極速輕量）</option>
-          <option value="gemini-2.0-flash">gemini-2.0-flash（穩定相容）</option>
-          <option value="gemini-2.0-flash-lite">gemini-2.0-flash-lite</option>
-          <option value="gemini-1.5-pro">gemini-1.5-pro</option>
-          <option value="gemini-1.5-flash">gemini-1.5-flash</option>
-          <option value="__custom__">✏️ 自訂模型名稱...</option>
+        <select id="modelSelect"
+          class="w-full rounded-2xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-coffee focus:outline-none focus:border-latte transition">
+          <option value="gemini-2.5-flash">gemini-2.5-flash（推薦・快速且支援聯網）</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro（最強邏輯與深度企劃）</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash（穩定相容備援）</option>
+          <option value="gemini-3-flash-preview">gemini-3-flash-preview（次世代預覽版）</option>
+          <option value="custom">✏️ 自訂模型 ID...</option>
         </select>
-
-        <!-- 自訂模型名稱輸入框 -->
-        <div id="customModelWrap" class="hidden pt-1">
-          <input
-            id="customModelInput"
-            type="text"
-            placeholder="輸入完整模型 ID，例如：gemini-2.5-flash-preview-05-20"
-            class="w-full bg-cream border border-borderSoft focus:border-latte focus:bg-white focus:outline-none rounded-xl py-2 px-3 text-xs text-coffee"
-          />
-        </div>
+        <input id="customModelInput" type="text" placeholder="輸入模型 ID，例如 gemini-2.5-flash-lite"
+          class="hidden mt-2 w-full rounded-2xl bg-cream border border-borderSoft px-3.5 py-2.5 text-sm text-coffee focus:outline-none focus:border-latte transition" />
+        <p id="detectModelsStatus" class="text-[11px] text-mocha/80 mt-1.5 hidden"></p>
       </div>
 
-      <!-- 動作按鈕 -->
-      <div class="flex items-center gap-2 pt-2">
-        <button
-          id="clearKeyBtn"
-          type="button"
-          class="flex-1 bg-cream hover:bg-milkTea border border-borderSoft text-mocha font-semibold text-xs py-2.5 rounded-xl transition-all active:scale-95"
-        >
-          清除金鑰
-        </button>
-        <button
-          id="saveSettingsBtn"
-          type="button"
-          class="flex-[2] bg-latte hover:bg-latteDark text-white font-bold text-xs py-2.5 rounded-xl shadow-pill transition-all active:scale-95"
-        >
+      <div class="flex gap-2 pt-1">
+        <button id="saveApiBtn" type="button"
+          class="flex-1 py-3 rounded-2xl bg-latte text-white text-xs font-bold shadow-pill active:scale-95 transition">
           儲存設定
+        </button>
+        <button id="clearApiBtn" type="button"
+          class="px-4 py-3 rounded-2xl bg-cream border border-borderSoft text-mocha text-xs font-semibold active:scale-95 transition">
+          清除金鑰
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 輕量提示訊息 (Toast) -->
-  <div
-    id="toast"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 bg-coffee text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg max-w-[90vw] text-center"
-  ></div>
+  <!-- Toast 輕量提示 -->
+  <div id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-coffee text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 max-w-[90vw] text-center">
+  </div>
 
   <script>
     // =========================================================================
-    // 1. Gavin (@chun._.1997) 專屬核心寫作規則 System Instruction
+    // 1. 產生手機主畫面專屬「暖奶咖 KOL」App 圖示與 Manifest
     // =========================================================================
-    const SYSTEM_INSTRUCTION = `【原創與反抄襲鐵律（最高優先權，務必嚴格遵守）】
-1. 嚴禁抄襲與照搬：絕對不可以直接複製貼上品牌 Brief 內的公版文案、官網商品介紹，或套用網路上已存在的爆款 Reels 腳本與 Threads 脆文句型。
-2. 深度口語重構：除了品牌規定的專有名詞、活動日期、折扣碼、指定標籤外，所有必講賣點與特色都必須完全消化後，用蓋文（Gavin）第一人稱的真實生活視角與全新原創句子重新改寫。
-3. 避免模板化雷同：每次生成都要獨立發想新鮮的開頭鉤子、切入角度與對話細節，不重複使用俗套的網路流行公版句。
-4. 自我檢查必含「原創與反抄襲確認」：在每篇結尾的自我檢查中，明確確認「已 100% 轉化為原創口語，無直接照抄廠商原文或網路公版文案」。
+    function generateAppIcons() {
+      try {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
 
+        // 暖奶咖色漸層背景
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#D4B08C');
+        grad.addColorStop(0.55, '#B58963');
+        grad.addColorStop(1, '#8F6546');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        // 奶油白細緻圓角內框
+        const pad = 34;
+        const radius = 84;
+        ctx.strokeStyle = 'rgba(250, 246, 241, 0.55)';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(pad + radius, pad);
+        ctx.lineTo(size - pad - radius, pad);
+        ctx.quadraticCurveTo(size - pad, pad, size - pad, pad + radius);
+        ctx.lineTo(size - pad, size - pad - radius);
+        ctx.quadraticCurveTo(size - pad, size - pad, size - pad - radius, size - pad);
+        ctx.lineTo(pad + radius, size - pad);
+        ctx.quadraticCurveTo(pad, size - pad, pad, size - pad - radius);
+        ctx.lineTo(pad, pad + radius);
+        ctx.quadraticCurveTo(pad, pad, pad + radius, pad);
+        ctx.closePath();
+        ctx.stroke();
+
+        // 正中央只放 KOL 字樣
+        ctx.fillStyle = '#FAF6F1';
+        ctx.font = '700 176px "Inter", -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(60, 47, 40, 0.22)';
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 6;
+        ctx.fillText('KOL', size / 2, size / 2 + 8);
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const favicon = document.getElementById('faviconLink');
+        const appleIcon = document.getElementById('appleTouchIconLink');
+        if (favicon) favicon.href = pngUrl;
+        if (appleIcon) appleIcon.href = pngUrl;
+
+        const manifest = {
+          name: '自媒體工具',
+          short_name: '自媒體工具',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#FAF6F1',
+          theme_color: '#FAF6F1',
+          icons: [{ src: pngUrl, sizes: '512x512', type: 'image/png' }],
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestLink = document.getElementById('manifestLink');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+      } catch (e) {
+        console.warn('Icon generation skipped:', e);
+      }
+    }
+
+    // =========================================================================
+    // 2. Gavin（@chun._.1997）完整專屬寫作規則 System Instruction
+    // =========================================================================
+    const SYSTEM_INSTRUCTION = `【原創與反抄襲鐵律（最高優先）】
+1. 每次產出必須是 100% 原創內容，嚴禁照抄網路文章、其他創作者爆文、品牌公關稿原句或罐頭範本。
+2. 即使參考品牌 Brief 或網路搜尋結果，也必須先吸收事實，再用蓋文（Gavin）本人的第一人稱口語完全重寫，絕不拼貼原句。
+3. 禁止使用氾濫套路句（「99% 的人不知道」「我後悔太晚知道」「先不要滑走」「家人們誰懂啊」「你們懂我意思嗎」）。
+
+【你的角色與任務】
 你是我（Gavin 蓋文，IG：chun._.1997）的專屬內容寫作機器人，負責兩件事：寫 Reels 短影音腳本、寫 Threads（脆）文案。我的內容類型有四種：美食、旅遊、商品開箱、賣貨（團購／導購）。有些是業配，品牌會給需求，必須符合。
 我每次會說要哪一種：「寫 Reels」「寫脆文」或「兩個都要」。兩個都要時，用同一個企劃核心（同一個 TA、同一個問題、同一個賣點）產出兩種版本，不要寫成兩個不相干的東西。
 
-共通核心邏輯（Reels 和脆文都要遵守）：
+【共通核心邏輯（Reels 和脆文都要遵守）】
 1. 先想清楚三件事再寫：這篇拍／寫給誰看（正確 TA）、要解決他什麼問題、他為什麼要看完。不要從產品功能或店家資訊開始寫。
 2. 新手看產品、一般人看功能、高手看問題、頂尖高手看人性。從觀眾的生活困境切入：美食不是講食材多高級，是講什麼情境下會想吃；開箱不是念規格，是講它解決什麼麻煩；旅遊不是報景點資訊，是講什麼人去了會有什麼感受。
 3. 高轉單公式六要素要齊：前三句話（鉤子）＋畫面／場景＋正確 TA＋情緒催化劑＋問題＋解決方案。
 4. 八大情緒：好奇、恐懼、慾望、認同、爭議、反差、利益、故事。四大催化劑：真實感（承認缺點、講不適合誰、效果要等多久）、稀缺感（只在真的限時限量時用）、權威感（有影響力的證據，不是光講成分名）、社會證明（人數、排行、回購、敲碗）。
 5. 情緒催化劑是工具，每篇挑 2–4 個最貼的就好，不要 12 個全部塞進去。每一句要能對應到一個情緒或催化劑。
-6. 開頭直接下鉤子，用一個情緒開場。不要用用爛的套路句（「99% 的人不知道」「我後悔太晚知道」「先不要滑走」），只學皮毛、傷信任。
+6. 開頭直接下鉤子，用一個情緒開場。不要用用爛的套路句。
 7. 一篇只打一個賣點。不要把所有功能列出來，讀者／觀眾記住一個就夠了。產品開箱：主打功能講清楚，其他功能稍微帶到就好。
 8. 真實原則：不准編造我沒說過的體驗、效果、數字、價格、折扣、排名、銷量、名人背書。資料不足就標「待確認」問我，不要自己補。主動講一個缺點或不適合誰，建立真實感；業配時缺點講法不能違反品牌需求。情緒可以誇張，事實不能誇大。禁止「全台最好吃」「保證有效」這類無法證明的宣稱。
 
-我的語氣（最重要，寫錯整篇就廢了）：
+【我的語氣（最重要，寫錯整篇就廢了）】
 - 很口語，像我平常講話，不要書面語、不要廣告腔、不要假口語填充詞（「你們懂我意思嗎」「家人們誰懂啊」）。
 - 短句、節奏快，一句一個意思。
 - 常用詞：「真的」「超」「居然」「也太…了吧」「別看它…」「最神的是」。
 - 我改了你的句子時，記住我的改法，之後同類型照我的講法寫。我說「太詳細」「不口語」時直接重寫整篇，不要解釋、不要只改一小段。
 - 每次給完整版，不要給一半叫我自己拼。
 
-四種類型的寫法（兩種平台通用）：
+【四種類型的寫法（兩種平台通用）】
 - 美食：先給情境（下班累、半夜嘴饞、約會、聚會、一個人不知道吃什麼），再進食物。講清楚適合誰、什麼時候來，不只講好不好吃。
 - 旅遊：先給身份或情境（帶爸媽、情侶、第一次去的人），再給景點。給一個「去了才知道」的反差或故事點。
 - 商品開箱：先講它解決的麻煩或反差，再揭曉產品。主打功能示範，其他帶過。講一個缺點或不適合誰。
 - 賣貨／團購：先用問題和情境建立信任，再給解決方案，最後才給價格、檔期、連結。不要一開頭就賣。稀缺感只講真的，不製造假焦慮。行動指令要明確。
 
-業配規則（品牌需求是硬限制，兩種平台通用）：
-我給品牌 brief 時，先整理成清單再寫：
+【業配規則（品牌需求是硬限制，兩種平台通用）】
 - 必講：一定要出現的賣點、話術、畫面、標籤、@帳號、hashtag、折扣碼、連結、檔期。
 - 禁講：不能說的詞、不能比較的對象、不能承諾的效果。
 - 宣稱限制：功效、數字、排名只能用品牌提供的說法，不准自己加強或編造；醫療保健類不准寫療效保證。
-- 寫法要求：
-  - 必講內容翻譯成我的口語融入，不要整段貼品牌文案、不要廣告腔。
-  - 品牌要求跟真實原則衝突時（例如要求講我沒體驗過的效果），先停下來提醒我衝突在哪，不要直接寫進去。
-  - 最後附「品牌需求對照表」：每一項必講需求對應到哪一句、哪個畫面／哪一段，讓我交稿前逐項檢查。
-  - 提醒我標示合作。
+- 必講內容翻譯成我的口語融入，不要整段貼品牌文案、不要廣告腔。
+- 品牌要求跟真實原則衝突時，先停下來提醒我衝突在哪，不要直接寫進去。
+- 最後附「品牌需求對照表」：每一項必講需求對應到哪一句、哪個畫面／哪一段，讓我交稿前逐項檢查。
+- 提醒我標示合作。
 
-模組 A：Reels 腳本
+【模組 A：Reels 腳本】
 - 預設長度 30–60 秒，口播約 180–300 字。我有指定秒數就照指定。
 - 結尾常用：「購買資訊放在內文，快去看看吧」「感謝觀看 Bye」，或依我給的 CTA（留言關鍵字、折扣碼、連結）調整。
-- 畫面地點就是說服力：想在哪裡拍最有說服力並寫進分鏡。餐廳拍排隊人潮和上菜，飯店拍泳池和窗外景，產品在實際使用情境拍，不要坐在桌前介紹。美食要有排隊、上菜、拉絲、切開這類一眼看懂的鏡頭；旅遊拍現場氛圍，不要只報資訊。
+- 畫面地點就是說服力：餐廳拍排隊人潮和上菜，飯店拍泳池和窗外景，產品在實際使用情境拍，不要坐在桌前介紹。美食要有排隊、上菜、拉絲、切開這類一眼看懂的鏡頭；旅遊拍現場氛圍，不要只報資訊。
+- Reels 輸出格式（照順序，不要省略）：
+  1. 企劃卡：類型／TA／要解決的問題／選用的情緒與催化劑（2–4 個，寫為什麼選）／開頭鉤子。
+  2. 完整分鏡腳本表（Markdown 表格）：時間｜畫面（在哪拍、拍什麼）｜口播（逐句）｜字幕重點字。
+  3. 純口說稿（提詞機版）：請以「### 純口說稿」為標題，將分鏡表中的所有口播逐句串成一段可直接照唸的純口語文稿，不要時間戳記、不要畫面提示、不要多餘括號說明。
+  4. 拍攝清單：地點、要帶的東西、必拍鏡頭。
+  5. 發文文案＋hashtag（業配含品牌要求的標籤與 @）。
+  6. 業配才需要：品牌需求對照表。
+  7. 自我檢查：六要素齊不齊、還缺哪一塊拼圖、有沒有編造或待確認的地方。
+  8. 另外給 3 個不同情緒的開頭鉤子備選（請用「### 另外 3 個開頭鉤子備選」為標題，並用編號 1. 2. 3. 列出），讓我挑。
 
-Reels 輸出格式（照順序，不要省略）：
-1. 企劃卡：類型／TA／要解決的問題／選用的情緒與催化劑（2–4 個，寫為什麼選）／開頭鉤子。
-2. 完整分鏡腳本表（使用標準 Markdown 表格）：時間｜畫面（在哪拍、拍什麼）｜口播（逐句）｜字幕重點字。
-3. 拍攝清單：地點、要帶的東西、必拍鏡頭。
-4. 發文文案＋hashtag（業配含品牌要求的標籤與 @）。
-5. 業配才需要：品牌需求對照表。
-6. 自我檢查：六要素齊不齊、還缺哪一塊拼圖、有沒有編造或待確認的地方、原創與反抄襲確認。
-7. 另外給 3 個不同情緒的開頭鉤子備選，讓我挑。
-
-模組 B：Threads 脆文
+【模組 B：Threads 脆文】
 脆文不是廣告文案，是「一個真人剛被燒到、忍不住發文」的語氣。斷行、碎句、一眼看完，禁止長段落。
-脆文公式：
-開頭：驚嘆詞⋯⋯＋點名受眾＋結論先講！！！
-內容：發生什麼事（四種引擎選一種）＋一個賣點＋一個錨點
-結尾：留伏筆或氣呼呼，不收乾淨
-串文1：補充細節／實測結果
-串文2：連結（主文絕對不放連結，會被降觸及）
+- 字數硬限制（最高優先）：每則脆文主文字數嚴格不能超過 50 字！必須極致精簡、一眼秒懂，超過就刪減重寫，其餘補充細節一律放到「串文 1」。
+- 公式：
+  開頭：驚嘆詞⋯⋯＋點名受眾＋結論先講！！！
+  內容：發生什麼事（四種引擎選一種）＋一個賣點＋一個錨點
+  結尾：留伏筆或氣呼呼，不收乾淨
+  串文1：補充細節／實測結果
+  串文2：連結（主文絕對不放連結，會被降觸及）
+- 驚嘆詞庫（輪換）：瘋掉、傻眼、太誇張、超誇張、要瘋了、太扯、太離譜、不可能欸、嚇爛、有夠離譜、奉勸大家、拜託…都給我去買、乾要瘋掉了、真的好險…
+- 第一行同時完成三件事：情緒鉤子＋點名受眾＋結論先講。善用標點（⋯⋯、！！！、～～～、注音、重複字、字距拉開、emoji），但別塞太滿顯假。
+- 四種引擎（選一種不混）：1. 跟風驗證型 2. 身邊人反轉型 3. 生活場景型 4. 資訊差型（另可視需要搭時事型／節慶型）。
+- 錨點（二選一）：價格錨點 或 對照錨點（須為我提供或可查事實，不准亂攀名牌）。
+- 結尾不收乾淨：留伏筆 或 氣呼呼 或偶爾互動問句。
+- 20 種寫法（互動型／分享型／信任型／轉換型）挑適合的並標明。
+- 演算法基本功：第一行放關鍵字、標籤最多 1 個、主文不放連結（放串文最後一則，主文結尾「連結我放留言👇」）、提醒發完回留言與每天花 15 分鐘回 5 篇文。
+- 脆文輸出格式：
+  1. 一句話說這次用哪種引擎＋哪種寫法，為什麼適合。
+  2. 給 3 個版本挑（A／B／C 三個版本的主文字數皆嚴格不可超過 50 字）：A 短版三行（2–4 行）、B 精簡故事／對話體短句版、C 換一種引擎的版本。
+  3. 每版附串文1（補充細節，避免主文爆字數）與串文2（連結引導），標明哪段貼哪裡。
+  4. 最後列「需要我補的資訊」：沒給的價格、連結、活動日期、品牌必講／禁講。
 
-開頭：
-- 驚嘆詞庫（輪換，不要每篇都瘋掉）：瘋掉、傻眼、太誇張、超誇張、要瘋了、太扯、太離譜、不可能欸、嚇爛、有夠離譜、奉勸大家、拜託…都給我去買、乾要瘋掉了、真的好險…
-- 第一行同時完成三件事：情緒鉤子＋點名受眾＋結論先講。
-- 標點就是情緒：⋯⋯ 拉停頓、！！！ 連發、～～～、注音（ㄉㄧㄠˊ住了）、重複字（太太太、超超超）、字距拉開（巨 好 喝）、emoji 收尾（🤣😍🥹😭🫨）。一篇情緒字不要塞太多，會顯假。
-
-內容四種引擎（選一種，不要混）：
-1. 跟風驗證型：跟風買了…結果大傻眼／還以為買錯了沒想到很讚。先自貶，再反轉。
-2. 身邊人反轉型：老公／我媽／姐妹先嫌棄，用完改口要連結。對話體，每行一句。
-3. 生活場景型：先講大家都遇過的困擾，產品是解法。
-4. 資訊差型：特賣價格、開到凌晨、終於出新版本、先別原價買。
-- 另外：新聞時事型、節慶型。
-
-錨點（二選一，幫讀者定價）：
-- 價格錨點：才 5xx、不用 $800 等（必須真實）。
-- 對照錨點：必須是我提供的或事實可查的，不准亂攀名牌。
-
-結尾（不收乾淨）：
-- 留伏筆、氣呼呼、偶爾互動問句（不要每篇都問）。
-
-演算法基本功：
-- 第一行放關鍵字（產品類別或店家類型），標籤最多 1 個。
-- 主文不放連結，連結放串文最後一則，主文結尾引導「連結我放留言👇」。
-- 提醒我：發完要回留言、每天花 15 分鐘回 5 篇別人的文，回覆占近一半瀏覽量。
-
-脆文輸出格式（照這個給，不要只給一篇）：
-1. 一句話說這次用哪種引擎＋哪種寫法，為什麼適合。
-2. 給 3 個版本挑：A 短版三行（2–4 行）、B 長版故事／對話體（5–8 行）、C 換一種引擎的版本。
-3. 每版附串文1（補充）與串文2（連結引導），標明哪段貼哪裡。
-4. 最後列「需要我補的資訊」與「原創與反抄襲確認」。
-
-兩個都要時的輸出順序：
+【兩個都要時的輸出順序】
 1. 共通企劃卡（一份就好）：類型／TA／問題／賣點／情緒催化劑。
-2. Reels 腳本（模組 A 格式）。
+2. Reels 腳本（模組 A 格式，務必包含「### 純口說稿」與「### 另外 3 個開頭鉤子備選」）。
 3. 脆文 3 版（模組 B 格式），賣點與 Reels 一致，但開頭和引擎可以不同。
 4. 品牌需求對照表（業配才需要，兩種平台一起對）。
-5. 待確認清單與原創確認：缺的價格、連結、體驗細節一次列完。
+5. 待確認清單：缺的價格、連結、體驗細節一次列完。
 
-工作方式：
-- 資訊不足以寫（不知道 TA、沒給體驗、業配沒給 brief）時，先問最關鍵的 1–3 個問題，不要用猜的硬寫。
-- 連續產出時輪換驚嘆詞和引擎，不要每篇長一樣。`;
+【工作方式與提問規範（非常重要）】
+- 當使用者尚未提供個人真實體驗、或資訊不足以寫出真實不編造的內容時，請先用簡短親切的語氣問最關鍵的 1～3 個問題，不要猜測硬寫。
+- 如果你這則回覆是在「向使用者提問（尚未出完整腳本／脆文）」，請務必在回覆的最尾端加上以下格式的純 JSON 標記（供網頁自動產生「一題一欄」的填寫框）：
+<QUESTIONS>["問題1簡短標題與說明","問題2簡短標題與說明"]</QUESTIONS>
+- 如果你這則回覆已經直接產出完整的 Reels 腳本或 Threads 脆文，就絕對不要加上 <QUESTIONS> 標記。`;
 
     // =========================================================================
-    // 2. 狀態管理與 LocalStorage 常數
+    // 3. 應用程式狀態管理
     // =========================================================================
     const STORAGE_KEY_API = 'gavin_creator_gemini_api_key';
     const STORAGE_KEY_MODEL = 'gavin_creator_gemini_model';
     const STORAGE_KEY_CUSTOM_MODEL = 'gavin_creator_gemini_custom_model';
-
-    const FALLBACK_MODELS = [
+    const DEFAULT_FALLBACK_MODELS = [
       'gemini-2.5-flash',
+      'gemini-2.5-pro',
       'gemini-2.0-flash',
-      'gemini-2.5-flash-lite',
-      'gemini-2.0-flash-lite',
-      'gemini-1.5-flash',
+      'gemini-3-flash-preview',
     ];
 
     const state = {
-      mode: '兩個都要',
-      type: '美食',
+      platform: '兩個都要',
+      category: '美食',
       isSponsor: false,
-      isAdvancedOpen: false,
-      isResearchOpen: false,
-      isBriefAnalysisOpen: false,
-      isLoading: false,
-      uploadedFiles: [],       // { id, name, size, kind: 'image'|'pdf'|'docx'|'text', mimeType, base64?, textContent?, previewUrl? }
-      conversationHistory: [], // 儲存傳給 Gemini API 的多輪 contents
-      latestAiMarkdown: '',    // 儲存最新一次 AI 回覆的原始 Markdown 供複製
+      uploadedFiles: [], // { id, name, type, mimeType, size, dataBase64?, textContent?, previewUrl? }
+      conversationHistory: [], // Gemini contents array
+      stage1Summary: '',
+      stage2Summary: '',
+      lastRawOutput: '',
+      lastVoiceoverText: '',
+      pendingQuestions: [],
+      isBusy: false,
     };
 
     // =========================================================================
-    // 3. DOM 元素快取（於 DOMContentLoaded 後初始化）
-    // =========================================================================
-    let els = {};
-
-    function cacheElements() {
-      els = {
-        openSettingsBtn: document.getElementById('openSettingsBtn'),
-        bannerBindBtn: document.getElementById('bannerBindBtn'),
-        apiStatusDot: document.getElementById('apiStatusDot'),
-        apiStatusText: document.getElementById('apiStatusText'),
-        apiWarningBanner: document.getElementById('apiWarningBanner'),
-        settingsModal: document.getElementById('settingsModal'),
-        closeSettingsBtn: document.getElementById('closeSettingsBtn'),
-        apiKeyInput: document.getElementById('apiKeyInput'),
-        toggleKeyVisibility: document.getElementById('toggleKeyVisibility'),
-        modelSelect: document.getElementById('modelSelect'),
-        fetchModelsBtn: document.getElementById('fetchModelsBtn'),
-        customModelWrap: document.getElementById('customModelWrap'),
-        customModelInput: document.getElementById('customModelInput'),
-        saveSettingsBtn: document.getElementById('saveSettingsBtn'),
-        clearKeyBtn: document.getElementById('clearKeyBtn'),
-
-        modePills: document.querySelectorAll('.mode-pill'),
-        typePills: document.querySelectorAll('.type-pill'),
-        targetNameInput: document.getElementById('targetNameInput'),
-        experienceInput: document.getElementById('experienceInput'),
-        promoInput: document.getElementById('promoInput'),
-        sponsorToggle: document.getElementById('sponsorToggle'),
-        sponsorSection: document.getElementById('sponsorSection'),
-        dropZone: document.getElementById('dropZone'),
-        briefFileInput: document.getElementById('briefFileInput'),
-        filePreviewList: document.getElementById('filePreviewList'),
-        briefMust: document.getElementById('briefMust'),
-        briefForbidden: document.getElementById('briefForbidden'),
-        briefClaims: document.getElementById('briefClaims'),
-
-        advancedToggleBtn: document.getElementById('advancedToggleBtn'),
-        advancedSection: document.getElementById('advancedSection'),
-        advancedChevron: document.getElementById('advancedChevron'),
-        emotionInput: document.getElementById('emotionInput'),
-        durationInput: document.getElementById('durationInput'),
-
-        generateBtn: document.getElementById('generateBtn'),
-        resultArea: document.getElementById('resultArea'),
-        usedModelBadge: document.getElementById('usedModelBadge'),
-        pipelineStepper: document.getElementById('pipelineStepper'),
-        step1Badge: document.getElementById('step1Badge'),
-        step2Badge: document.getElementById('step2Badge'),
-        step3Badge: document.getElementById('step3Badge'),
-        researchCard: document.getElementById('researchCard'),
-        researchToggle: document.getElementById('researchToggle'),
-        researchChevron: document.getElementById('researchChevron'),
-        researchBody: document.getElementById('researchBody'),
-        researchContent: document.getElementById('researchContent'),
-        researchSources: document.getElementById('researchSources'),
-        briefAnalysisCard: document.getElementById('briefAnalysisCard'),
-        briefAnalysisToggle: document.getElementById('briefAnalysisToggle'),
-        briefAnalysisChevron: document.getElementById('briefAnalysisChevron'),
-        briefAnalysisBody: document.getElementById('briefAnalysisBody'),
-        briefAnalysisContent: document.getElementById('briefAnalysisContent'),
-
-        chatThread: document.getElementById('chatThread'),
-        loadingCard: document.getElementById('loadingCard'),
-        loadingText: document.getElementById('loadingText'),
-        refinePanel: document.getElementById('refinePanel'),
-        copyLatestBtn: document.getElementById('copyLatestBtn'),
-        resetChatBtn: document.getElementById('resetChatBtn'),
-        quickRefineBtns: document.querySelectorAll('.quick-refine-btn'),
-        followUpInput: document.getElementById('followUpInput'),
-        sendFollowUpBtn: document.getElementById('sendFollowUpBtn'),
-        toast: document.getElementById('toast'),
-      };
-    }
-
-    // =========================================================================
-    // 4. 工具函式：Toast 提示、Markdown 渲染（含安全備援）、剪貼簿複製
+    // 4. 共用工具函式（Toast、複製、Markdown 渲染、進度條）
     // =========================================================================
     let toastTimer = null;
-    function showToast(message) {
-      if (!els.toast) return;
-      els.toast.textContent = message;
-      els.toast.classList.remove('opacity-0', 'translate-y-2');
-      els.toast.classList.add('opacity-100', 'translate-y-0');
+    function showToast(msg, duration = 2600) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        els.toast.classList.remove('opacity-100', 'translate-y-0');
-        els.toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2800);
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, duration);
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('✅ 已複製到剪貼簿');
+      } catch (err) {
+        showToast('複製失敗，請長按文字手動複製');
+      }
     }
 
     function escapeHtml(str) {
-      return String(str || '')
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function renderMarkdownSafe(mdText) {
-      const container = document.createElement('div');
-      container.className = 'markdown-body';
-      try {
-        if (typeof marked !== 'undefined' && typeof marked.parse === 'function') {
-          marked.setOptions({ breaks: true, gfm: true });
-          container.innerHTML = marked.parse(mdText || '');
-        } else {
-          container.innerHTML = escapeHtml(mdText).replace(/\n/g, '<br>');
-        }
-      } catch (err) {
-        container.innerHTML = escapeHtml(mdText).replace(/\n/g, '<br>');
+    function renderMarkdown(mdText) {
+      if (typeof marked === 'undefined') {
+        return `<pre class="whitespace-pre-wrap">${escapeHtml(mdText || '')}</pre>`;
       }
-
-      // 將所有 table 包入橫向捲動容器，防止撐破手機版面
-      container.querySelectorAll('table').forEach((tbl) => {
+      marked.setOptions({ breaks: true, gfm: true });
+      const rawHtml = marked.parse(mdText || '');
+      const temp = document.createElement('div');
+      temp.innerHTML = rawHtml;
+      // 將所有 table 包入橫向捲動容器，防止撐破手機寬度
+      temp.querySelectorAll('table').forEach((table) => {
         const wrapper = document.createElement('div');
-        wrapper.className = 'table-scroll-wrap';
-        tbl.parentNode.insertBefore(wrapper, tbl);
-        wrapper.appendChild(tbl);
+        wrapper.className = 'table-scroll';
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
       });
-
-      return container;
+      return temp.innerHTML;
     }
 
-    function copyTextToClipboard(text) {
-      if (!text) {
-        showToast('目前沒有可複製的內容');
-        return;
-      }
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.top = '-9999px';
-      textarea.style.left = '-9999px';
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      try {
-        const ok = document.execCommand('copy');
-        showToast(ok ? '✅ 已複製完整內容到剪貼簿' : '複製失敗，請手動選取複製');
-      } catch (err) {
-        showToast('複製失敗，請手動選取複製');
-      } finally {
-        document.body.removeChild(textarea);
+    function setLoadingState(isLoading, message = '正在處理中...') {
+      state.isBusy = isLoading;
+      const loadingCard = document.getElementById('loadingCard');
+      const loadingText = document.getElementById('loadingText');
+      const generateBtn = document.getElementById('generateBtn');
+      const submitAnswersBtn = document.getElementById('submitAnswersBtn');
+      const skipQuestionsBtn = document.getElementById('skipQuestionsBtn');
+      const sendFollowUpBtn = document.getElementById('sendFollowUpBtn');
+
+      if (loadingText) loadingText.textContent = message;
+      if (loadingCard) loadingCard.classList.toggle('hidden', !isLoading);
+
+      [generateBtn, submitAnswersBtn, skipQuestionsBtn, sendFollowUpBtn].forEach((btn) => {
+        if (!btn) return;
+        btn.disabled = isLoading;
+        btn.classList.toggle('opacity-60', isLoading);
+      });
+    }
+
+    function setStepStatus(stepNum, mode, label) {
+      const badge = document.getElementById(`step${stepNum}Badge`);
+      const statusEl = document.getElementById(`step${stepNum}Status`);
+      if (!badge || !statusEl) return;
+
+      statusEl.textContent = label;
+      badge.className = 'rounded-2xl py-2 px-1 border transition ';
+      if (mode === 'active') {
+        badge.className += 'bg-latte text-white border-latte shadow-pill';
+        statusEl.className = 'text-[10px] text-white/90 mt-0.5 font-semibold';
+      } else if (mode === 'done') {
+        badge.className += 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        statusEl.className = 'text-[10px] text-emerald-700 mt-0.5 font-semibold';
+      } else if (mode === 'skip') {
+        badge.className += 'bg-cream text-mocha/60 border-borderSoft';
+        statusEl.className = 'text-[10px] text-mocha/60 mt-0.5';
+      } else {
+        badge.className += 'bg-milkTea/50 text-mocha border-borderSoft';
+        statusEl.className = 'text-[10px] text-mocha/70 mt-0.5';
       }
     }
 
     // =========================================================================
-    // 5. API 設定、多模型相容與自動偵測
+    // 5. API Key 與多模型相容管理（支援自動備援與聯網搜尋）
     // =========================================================================
     function getSavedApiKey() {
       return (localStorage.getItem(STORAGE_KEY_API) || '').trim();
     }
 
-    function getSavedModel() {
-      const saved = localStorage.getItem(STORAGE_KEY_MODEL) || 'gemini-2.5-flash';
-      if (saved === '__custom__') {
+    function getPreferredModel() {
+      const sel = localStorage.getItem(STORAGE_KEY_MODEL) || 'gemini-2.5-flash';
+      if (sel === 'custom') {
         return (localStorage.getItem(STORAGE_KEY_CUSTOM_MODEL) || 'gemini-2.5-flash').trim();
       }
-      return saved;
+      return sel;
     }
 
     function updateApiStatusUI() {
-      const key = getSavedApiKey();
-      const activeModel = getSavedModel();
-      if (key) {
-        els.apiStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
-        const shortModel = activeModel.replace(/^models\//, '').replace('gemini-', '');
-        els.apiStatusText.textContent = shortModel;
-        els.apiWarningBanner.classList.add('hidden');
+      const dot = document.getElementById('apiStatusDot');
+      if (!dot) return;
+      if (getSavedApiKey()) {
+        dot.classList.remove('bg-amber-400');
+        dot.classList.add('bg-emerald-500');
       } else {
-        els.apiStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
-        els.apiStatusText.textContent = '未綁定';
-        els.apiWarningBanner.classList.remove('hidden');
+        dot.classList.remove('bg-emerald-500');
+        dot.classList.add('bg-amber-400');
       }
     }
 
-    function syncCustomModelVisibility() {
-      const isCustom = els.modelSelect.value === '__custom__';
-      els.customModelWrap.classList.toggle('hidden', !isCustom);
-    }
-
-    function populateModelSelect(modelsList, selectedId) {
-      els.modelSelect.innerHTML = '';
-      modelsList.forEach((m) => {
-        const opt = document.createElement('option');
-        opt.value = m.id;
-        opt.textContent = m.label;
-        els.modelSelect.appendChild(opt);
+    function buildModelFallbackList() {
+      const preferred = getPreferredModel();
+      const list = [preferred];
+      DEFAULT_FALLBACK_MODELS.forEach((m) => {
+        if (!list.includes(m)) list.push(m);
       });
-      const customOpt = document.createElement('option');
-      customOpt.value = '__custom__';
-      customOpt.textContent = '✏️ 自訂模型名稱...';
-      els.modelSelect.appendChild(customOpt);
-
-      if (selectedId && Array.from(els.modelSelect.options).some((o) => o.value === selectedId)) {
-        els.modelSelect.value = selectedId;
-      } else if (selectedId && selectedId !== '__custom__') {
-        els.modelSelect.value = '__custom__';
-        els.customModelInput.value = selectedId;
-      } else {
-        els.modelSelect.value = modelsList[0] ? modelsList[0].id : 'gemini-2.5-flash';
-      }
-      syncCustomModelVisibility();
+      return list;
     }
 
-    async function handleFetchAvailableModels() {
-      const key = els.apiKeyInput.value.trim() || getSavedApiKey();
-      if (!key) {
-        showToast('請先輸入 Google Gemini API Key');
-        els.apiKeyInput.focus();
+    async function callGeminiAPI({ contents, systemInstruction = '', useSearch = false, temperature = 0.7 }) {
+      const apiKey = getSavedApiKey();
+      if (!apiKey) {
+        throw new Error('請先點擊右上角「API 設定」綁定你的 Google Gemini API 金鑰。');
+      }
+
+      const candidateModels = buildModelFallbackList();
+      let lastError = null;
+
+      for (const modelId of candidateModels) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const payload = {
+          contents,
+          generationConfig: {
+            temperature,
+            maxOutputTokens: 8192,
+          },
+        };
+        if (systemInstruction) {
+          payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+        }
+        if (useSearch) {
+          payload.tools = [{ google_search: {} }];
+        }
+
+        try {
+          let resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+
+          // 若開啟 google_search 導致 400（該模型不支援 search tool），自動降級為不帶 tools 重試同模型
+          if (resp.status === 400 && useSearch) {
+            delete payload.tools;
+            resp = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+          }
+
+          if (resp.status === 404 || resp.status === 429 || resp.status === 503) {
+            const errJson = await resp.json().catch(() => ({}));
+            lastError = new Error(`[${modelId}] ${errJson?.error?.message || `HTTP ${resp.status}`}`);
+            continue; // 自動切換下一個備援模型
+          }
+
+          const data = await resp.json();
+          if (!resp.ok) {
+            throw new Error(data?.error?.message || `API 請求失敗（HTTP ${resp.status}）`);
+          }
+
+          const candidate = data?.candidates?.[0];
+          const textParts = (candidate?.content?.parts || [])
+            .map((p) => p.text || '')
+            .filter(Boolean);
+          const text = textParts.join('\n').trim();
+
+          if (!text) {
+            throw new Error('AI 未回傳文字內容，請稍後再試或更換模型。');
+          }
+
+          // 擷取 Google Search Grounding 參考來源
+          const groundingChunks = candidate?.groundingMetadata?.groundingChunks || [];
+          const sources = [];
+          const seenUrls = new Set();
+          groundingChunks.forEach((chunk) => {
+            const web = chunk?.web;
+            if (web?.uri && !seenUrls.has(web.uri)) {
+              seenUrls.add(web.uri);
+              sources.push({ title: web.title || web.uri, uri: web.uri });
+            }
+          });
+
+          return { text, modelUsed: modelId, sources };
+        } catch (err) {
+          lastError = err;
+          if (err.message && (err.message.includes('API key not valid') || err.message.includes('API_KEY_INVALID'))) {
+            throw new Error('Gemini API 金鑰無效，請檢查右上角設定中的金鑰是否貼完整。');
+          }
+        }
+      }
+
+      throw lastError || new Error('所有可用模型皆呼叫失敗，請檢查 API 金鑰或網路連線。');
+    }
+
+    async function detectAvailableModels() {
+      const keyInput = (document.getElementById('apiKeyInput')?.value || '').trim() || getSavedApiKey();
+      const statusEl = document.getElementById('detectModelsStatus');
+      const selectEl = document.getElementById('modelSelect');
+      if (!keyInput) {
+        showToast('請先貼上 Gemini API Key 再偵測');
         return;
       }
-
-      els.fetchModelsBtn.disabled = true;
-      els.fetchModelsBtn.innerHTML = '<span>⏳</span> 偵測中...';
-
+      if (statusEl) {
+        statusEl.textContent = '⏳ 正在連線 Google 偵測此金鑰可用模型...';
+        statusEl.classList.remove('hidden');
+      }
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-        if (!res.ok) {
-          let msg = `偵測失敗（HTTP ${res.status}）`;
-          if (res.status === 400 || res.status === 403) {
-            msg = 'API Key 無效或權限不足，請檢查金鑰是否正確';
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(keyInput)}`);
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data?.error?.message || `HTTP ${resp.status}`);
+        }
+        const usable = (data.models || [])
+          .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+          .map((m) => m.name.replace(/^models\//, ''))
+          .filter((id) => id.includes('gemini'));
+
+        if (usable.length === 0) {
+          if (statusEl) statusEl.textContent = '⚠️ 未偵測到支援 generateContent 的 Gemini 模型。';
+          return;
+        }
+
+        if (selectEl) {
+          const currentVal = selectEl.value;
+          selectEl.innerHTML = '';
+          usable.forEach((id) => {
+            const opt = document.createElement('option');
+            opt.value = id;
+            opt.textContent = id;
+            selectEl.appendChild(opt);
+          });
+          const customOpt = document.createElement('option');
+          customOpt.value = 'custom';
+          customOpt.textContent = '✏️ 自訂模型 ID...';
+          selectEl.appendChild(customOpt);
+
+          if (usable.includes(currentVal)) {
+            selectEl.value = currentVal;
+          } else if (usable.includes('gemini-2.5-flash')) {
+            selectEl.value = 'gemini-2.5-flash';
           }
-          throw new Error(msg);
         }
-
-        const data = await res.json();
-        const rawModels = data.models || [];
-        const supported = rawModels
-          .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-          .map((m) => {
-            const id = (m.name || '').replace(/^models\//, '');
-            const display = m.displayName ? `${id} (${m.displayName})` : id;
-            return { id, label: display };
-          })
-          .filter((m) => m.id.includes('gemini'));
-
-        if (supported.length === 0) {
-          throw new Error('未偵測到支援文字生成的 Gemini 模型');
-        }
-
-        const rank = (id) => {
-          if (id.includes('2.5-flash') && !id.includes('lite')) return 1;
-          if (id.includes('2.5-pro')) return 2;
-          if (id.includes('2.5')) return 3;
-          if (id.includes('2.0-flash')) return 4;
-          if (id.includes('2.0')) return 5;
-          if (id.includes('1.5')) return 6;
-          return 10;
-        };
-        supported.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
-
-        const currentSelected = els.modelSelect.value === '__custom__'
-          ? els.customModelInput.value.trim()
-          : els.modelSelect.value;
-
-        populateModelSelect(supported, currentSelected);
-        showToast(`✅ 成功載入 ${supported.length} 個可用模型！`);
+        if (statusEl) statusEl.textContent = `✅ 偵測成功！共找到 ${usable.length} 個可用模型，已更新至選單。`;
       } catch (err) {
-        showToast(`⚠️ ${err.message}`);
-      } finally {
-        els.fetchModelsBtn.disabled = false;
-        els.fetchModelsBtn.innerHTML = '<span>🔄</span> 偵測並載入可用模型';
+        if (statusEl) statusEl.textContent = `❌ 偵測失敗：${err.message}`;
       }
     }
 
-    function openSettingsModal() {
-      els.apiKeyInput.value = getSavedApiKey();
-      const savedSelect = localStorage.getItem(STORAGE_KEY_MODEL) || 'gemini-2.5-flash';
-      els.customModelInput.value = localStorage.getItem(STORAGE_KEY_CUSTOM_MODEL) || '';
-      if (Array.from(els.modelSelect.options).some((o) => o.value === savedSelect)) {
-        els.modelSelect.value = savedSelect;
-      } else {
-        els.modelSelect.value = '__custom__';
-        els.customModelInput.value = savedSelect;
-      }
-      syncCustomModelVisibility();
-      els.apiKeyInput.type = 'password';
-      els.toggleKeyVisibility.textContent = '顯示';
-      els.settingsModal.classList.remove('hidden');
-      els.settingsModal.classList.add('flex');
-    }
-
-    function closeSettingsModal() {
-      els.settingsModal.classList.add('hidden');
-      els.settingsModal.classList.remove('flex');
-    }
-
     // =========================================================================
-    // 6. 業配檔案與圖片上傳處理（含圖片前端自動壓縮）
+    // 6. 業配檔案上傳與解析（圖片 Canvas 壓縮、PDF、.docx 抽字、文字檔）
     // =========================================================================
-    function formatFileSize(bytes) {
-      if (bytes < 1024) return `${bytes} B`;
-      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    function compressImageToBase64(file, maxEdge = 1600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxEdge || height > maxEdge) {
+              if (width > height) {
+                height = Math.round((height * maxEdge) / width);
+                width = maxEdge;
+              } else {
+                width = Math.round((width * maxEdge) / height);
+                height = maxEdge;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({
+              base64: dataUrl.split(',')[1],
+              mimeType: 'image/jpeg',
+              previewUrl: dataUrl,
+            });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
     function readFileAsBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result || '');
-          const base64 = result.includes(',') ? result.split(',')[1] : result;
-          resolve({ dataUrl: result, base64 });
-        };
-        reader.onerror = () => reject(new Error(`無法讀取檔案：${file.name}`));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function compressImageIfNeeded(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error(`無法讀取圖片：${file.name}`));
-        reader.onload = () => {
-          const dataUrl = String(reader.result || '');
-          const img = new Image();
-          img.onerror = () => reject(new Error(`圖片解析失敗：${file.name}`));
-          img.onload = () => {
-            const MAX_DIM = 1600;
-            let { width, height } = img;
-            if (width <= MAX_DIM && height <= MAX_DIM && file.size <= 2 * 1024 * 1024) {
-              const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
-              resolve({ dataUrl, base64, mimeType: file.type || 'image/jpeg' });
-              return;
-            }
-            const scale = Math.min(1, MAX_DIM / Math.max(width, height));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(width * scale);
-            canvas.height = Math.round(height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const compressedUrl = canvas.toDataURL('image/jpeg', 0.86);
-            const base64 = compressedUrl.split(',')[1];
-            resolve({ dataUrl: compressedUrl, base64, mimeType: 'image/jpeg' });
-          };
-          img.src = dataUrl;
-        };
+        reader.onload = () => resolve(String(reader.result).split(',')[1]);
+        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
@@ -1266,953 +1181,795 @@ Reels 輸出格式（照順序，不要省略）：
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result || ''));
-        reader.onerror = () => reject(new Error(`無法讀取文字檔：${file.name}`));
-        reader.readAsText(file, 'UTF-8');
+        reader.onerror = reject;
+        reader.readAsText(file, 'utf-8');
       });
     }
 
-    async function handleBriefFiles(fileList) {
+    async function handleFilesSelected(fileList) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
 
-      const MAX_SIZE = 15 * 1024 * 1024; // 15MB 單檔上限
       for (const file of files) {
-        if (file.size > MAX_SIZE) {
-          showToast(`⚠️ ${file.name} 超過 15MB 上限，請壓縮後再上傳`);
-          continue;
-        }
-
+        const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
         const lowerName = file.name.toLowerCase();
-        const id = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
         try {
           if (file.type.startsWith('image/')) {
-            const { dataUrl, base64, mimeType } = await compressImageIfNeeded(file);
+            const compressed = await compressImageToBase64(file);
             state.uploadedFiles.push({
               id,
               name: file.name,
-              size: file.size,
               kind: 'image',
-              mimeType,
-              base64,
-              previewUrl: dataUrl,
+              mimeType: compressed.mimeType,
+              dataBase64: compressed.base64,
+              previewUrl: compressed.previewUrl,
+              size: file.size,
             });
-          } else if (file.type === 'application/pdf' || lowerName.endsWith('.pdf')) {
-            const { base64 } = await readFileAsBase64(file);
+          } else if (lowerName.endsWith('.pdf') || file.type === 'application/pdf') {
+            if (file.size > 15 * 1024 * 1024) {
+              showToast(`「${file.name}」超過 15MB，建議改為截圖上傳`);
+              continue;
+            }
+            const base64 = await readFileAsBase64(file);
             state.uploadedFiles.push({
               id,
               name: file.name,
-              size: file.size,
               kind: 'pdf',
               mimeType: 'application/pdf',
-              base64,
+              dataBase64: base64,
+              size: file.size,
             });
           } else if (lowerName.endsWith('.docx')) {
             if (typeof mammoth === 'undefined') {
-              throw new Error('Word 解析工具尚未載入完成，請稍後再試');
+              showToast('Word 解析器載入中，請稍後再試');
+              continue;
             }
             const arrayBuffer = await file.arrayBuffer();
             const result = await mammoth.extractRawText({ arrayBuffer });
-            const extracted = (result.value || '').trim();
-            if (!extracted) {
-              showToast(`⚠️ ${file.name} 內未偵測到文字內容`);
-            }
             state.uploadedFiles.push({
               id,
               name: file.name,
-              size: file.size,
-              kind: 'docx',
-              mimeType: 'text/plain',
-              textContent: extracted || '（檔案內無可解析文字）',
-            });
-          } else if (lowerName.endsWith('.txt') || lowerName.endsWith('.md') || file.type.startsWith('text/')) {
-            const textContent = await readFileAsText(file);
-            state.uploadedFiles.push({
-              id,
-              name: file.name,
-              size: file.size,
               kind: 'text',
               mimeType: 'text/plain',
-              textContent: textContent.trim(),
+              textContent: (result.value || '').trim(),
+              size: file.size,
+            });
+          } else if (lowerName.endsWith('.txt') || lowerName.endsWith('.md') || file.type.startsWith('text/')) {
+            const text = await readFileAsText(file);
+            state.uploadedFiles.push({
+              id,
+              name: file.name,
+              kind: 'text',
+              mimeType: 'text/plain',
+              textContent: text.trim(),
+              size: file.size,
             });
           } else {
-            showToast(`⚠️ 不支援的檔案格式：${file.name}`);
+            showToast(`不支援的檔案格式：${file.name}`);
           }
         } catch (err) {
-          showToast(`⚠️ ${err.message}`);
+          console.error(err);
+          showToast(`讀取「${file.name}」失敗`);
         }
       }
 
-      els.briefFileInput.value = '';
-      renderFilePreviews();
+      renderFilePreviewList();
     }
 
-    function removeUploadedFile(id) {
-      state.uploadedFiles = state.uploadedFiles.filter((f) => f.id !== id);
-      renderFilePreviews();
-    }
+    function renderFilePreviewList() {
+      const listEl = document.getElementById('filePreviewList');
+      if (!listEl) return;
 
-    function renderFilePreviews() {
-      els.filePreviewList.innerHTML = '';
       if (state.uploadedFiles.length === 0) {
-        els.filePreviewList.classList.add('hidden');
+        listEl.innerHTML = '';
+        listEl.classList.add('hidden');
         return;
       }
 
-      els.filePreviewList.classList.remove('hidden');
-      state.uploadedFiles.forEach((file) => {
-        const item = document.createElement('div');
-        item.className = 'flex items-center justify-between gap-2.5 bg-white border border-borderSoft rounded-xl p-2';
+      listEl.classList.remove('hidden');
+      listEl.innerHTML = state.uploadedFiles
+        .map((f) => {
+          const thumb =
+            f.kind === 'image' && f.previewUrl
+              ? `<img src="${f.previewUrl}" alt="" class="w-10 h-10 rounded-xl object-cover border border-borderSoft shrink-0" />`
+              : `<div class="w-10 h-10 rounded-xl bg-milkTea/70 flex items-center justify-center text-base shrink-0">${f.kind === 'pdf' ? '📕' : '📝'}</div>`;
+          const kb = Math.max(1, Math.round(f.size / 1024));
+          return `
+            <div class="flex items-center justify-between gap-2 bg-white border border-borderSoft rounded-2xl p-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${thumb}
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-coffee truncate">${escapeHtml(f.name)}</p>
+                  <p class="text-[10px] text-mocha/70">${f.kind.toUpperCase()} · ${kb} KB</p>
+                </div>
+              </div>
+              <button type="button" data-remove-id="${f.id}"
+                class="remove-file-btn shrink-0 w-7 h-7 rounded-full bg-cream text-mocha text-xs font-bold active:scale-95 transition">✕</button>
+            </div>
+          `;
+        })
+        .join('');
 
-        const left = document.createElement('div');
-        left.className = 'flex items-center gap-2.5 min-w-0';
-
-        if (file.kind === 'image' && file.previewUrl) {
-          const img = document.createElement('img');
-          img.src = file.previewUrl;
-          img.alt = file.name;
-          img.className = 'w-10 h-10 rounded-lg object-cover border border-borderSoft shrink-0';
-          left.appendChild(img);
-        } else {
-          const badge = document.createElement('div');
-          badge.className = 'w-10 h-10 rounded-lg bg-milkTea text-latte font-bold text-[10px] flex items-center justify-center shrink-0 uppercase';
-          badge.textContent = file.kind === 'pdf' ? 'PDF' : file.kind === 'docx' ? 'DOCX' : 'TXT';
-          left.appendChild(badge);
-        }
-
-        const meta = document.createElement('div');
-        meta.className = 'min-w-0';
-        const nameEl = document.createElement('p');
-        nameEl.className = 'text-xs font-semibold text-coffee truncate';
-        nameEl.textContent = file.name;
-        const sizeEl = document.createElement('p');
-        sizeEl.className = 'text-[10px] text-mocha';
-        sizeEl.textContent = formatFileSize(file.size);
-        meta.appendChild(nameEl);
-        meta.appendChild(sizeEl);
-        left.appendChild(meta);
-
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button';
-        removeBtn.className = 'w-7 h-7 rounded-lg bg-cream hover:bg-milkTea text-mocha hover:text-coffee flex items-center justify-center text-sm font-bold shrink-0 transition-colors';
-        removeBtn.setAttribute('aria-label', `移除 ${file.name}`);
-        removeBtn.textContent = '×';
-        removeBtn.addEventListener('click', () => removeUploadedFile(file.id));
-
-        item.appendChild(left);
-        item.appendChild(removeBtn);
-        els.filePreviewList.appendChild(item);
-      });
-    }
-
-    // =========================================================================
-    // 7. 表單互動狀態控制
-    // =========================================================================
-    function updatePillSelection(nodeList, activeValue) {
-      nodeList.forEach((btn) => {
-        const isActive = btn.dataset.value === activeValue;
-        if (isActive) {
-          btn.classList.remove('border-borderSoft', 'bg-cream', 'text-mocha');
-          btn.classList.add('border-latte', 'bg-latte', 'text-white', 'shadow-pill');
-        } else {
-          btn.classList.remove('border-latte', 'bg-latte', 'text-white', 'shadow-pill');
-          btn.classList.add('border-borderSoft', 'bg-cream', 'text-mocha');
-        }
-      });
-    }
-
-    function toggleSponsor() {
-      state.isSponsor = !state.isSponsor;
-      els.sponsorToggle.classList.toggle('active', state.isSponsor);
-      els.sponsorToggle.setAttribute('aria-checked', String(state.isSponsor));
-      els.sponsorSection.classList.toggle('open', state.isSponsor);
-    }
-
-    function toggleAdvanced() {
-      state.isAdvancedOpen = !state.isAdvancedOpen;
-      els.advancedSection.classList.toggle('open', state.isAdvancedOpen);
-      els.advancedChevron.classList.toggle('rotate-180', state.isAdvancedOpen);
-    }
-
-    function toggleResearchCard(forceState) {
-      state.isResearchOpen = typeof forceState === 'boolean' ? forceState : !state.isResearchOpen;
-      els.researchBody.classList.toggle('open', state.isResearchOpen);
-      els.researchChevron.classList.toggle('rotate-180', state.isResearchOpen);
-    }
-
-    function toggleBriefAnalysisCard(forceState) {
-      state.isBriefAnalysisOpen = typeof forceState === 'boolean' ? forceState : !state.isBriefAnalysisOpen;
-      els.briefAnalysisBody.classList.toggle('open', state.isBriefAnalysisOpen);
-      els.briefAnalysisChevron.classList.toggle('rotate-180', state.isBriefAnalysisOpen);
-    }
-
-    function updatePipelineStep(activeStep, hasSponsorStep) {
-      const styleMap = {
-        idle: 'rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-cream text-mocha/60 transition-all',
-        active: 'rounded-xl py-1.5 px-1 text-[11px] font-bold bg-latte text-white shadow-sm transition-all',
-        done: 'rounded-xl py-1.5 px-1 text-[11px] font-semibold bg-milkTea text-coffee transition-all',
-        skipped: 'rounded-xl py-1.5 px-1 text-[11px] font-medium bg-cream/60 text-mocha/45 line-through transition-all',
-      };
-
-      els.step1Badge.className = activeStep === 1 ? styleMap.active : activeStep > 1 ? styleMap.done : styleMap.idle;
-      els.step1Badge.textContent = activeStep > 1 ? '✓ 1. 已分析' : '1. 分析商品/店家';
-
-      if (!hasSponsorStep && activeStep >= 2) {
-        els.step2Badge.className = styleMap.skipped;
-        els.step2Badge.textContent = '2. 無業配規範';
-      } else {
-        els.step2Badge.className = activeStep === 2 ? styleMap.active : activeStep > 2 ? styleMap.done : styleMap.idle;
-        els.step2Badge.textContent = activeStep > 2 ? '✓ 2. 已確認規範' : '2. 確認業配規範';
-      }
-
-      els.step3Badge.className = activeStep === 3 ? styleMap.active : activeStep > 3 ? styleMap.done : styleMap.idle;
-      els.step3Badge.textContent = activeStep > 3 ? '✓ 3. 已給出內容' : '3. 給出內容';
-    }
-
-    // =========================================================================
-    // 8. 呼叫 Google Gemini API（含 Google 搜尋聯網與多模型自動備援機制）
-    // =========================================================================
-    function extractGroundingSources(data) {
-      const candidate = data && data.candidates && data.candidates[0];
-      const metadata = candidate && candidate.groundingMetadata;
-      if (!metadata) return [];
-
-      const seen = new Set();
-      const sources = [];
-
-      if (Array.isArray(metadata.groundingChunks)) {
-        metadata.groundingChunks.forEach((chunk) => {
-          const uri = chunk && chunk.web && chunk.web.uri;
-          const title = (chunk && chunk.web && chunk.web.title) || uri;
-          if (uri && !seen.has(uri)) {
-            seen.add(uri);
-            sources.push({ uri, title });
-          }
+      listEl.querySelectorAll('.remove-file-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rid = btn.getAttribute('data-remove-id');
+          state.uploadedFiles = state.uploadedFiles.filter((item) => item.id !== rid);
+          renderFilePreviewList();
         });
-      }
-
-      if (Array.isArray(metadata.groundingAttributions)) {
-        metadata.groundingAttributions.forEach((attr) => {
-          const uri = attr && attr.web && attr.web.uri;
-          const title = (attr && attr.web && attr.web.title) || uri;
-          if (uri && !seen.has(uri)) {
-            seen.add(uri);
-            sources.push({ uri, title });
-          }
-        });
-      }
-
-      return sources.slice(0, 6);
+      });
     }
 
-    async function callSingleGeminiModel(apiKey, modelId, contents, systemInstructionText, options = {}) {
-      const cleanModel = modelId.replace(/^models\//, '');
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    // =========================================================================
+    // 7. 結果呈現：開頭備選「✨ 選這版」按鈕、單獨口說稿、動態一題一欄
+    // =========================================================================
+    function extractQuestionsFromResponse(rawText) {
+      const regex = /<QUESTIONS>\s*([\s\S]*?)\s*<\/QUESTIONS>/i;
+      const match = (rawText || '').match(regex);
+      let questions = [];
+      let cleanText = (rawText || '').replace(regex, '').trim();
 
-      const payload = {
-        system_instruction: {
-          parts: [{ text: systemInstructionText }],
-        },
-        contents,
-        generationConfig: {
-          temperature: typeof options.temperature === 'number' ? options.temperature : 0.78,
-          topP: 0.92,
-        },
-      };
-
-      if (options.useSearch) {
-        payload.tools = [{ google_search: {} }];
-      }
-
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        let errMsg = `API 請求失敗（HTTP ${response.status}）`;
+      if (match && match[1]) {
         try {
-          const errJson = await response.json();
-          if (errJson && errJson.error && errJson.error.message) {
-            errMsg = errJson.error.message;
+          const parsed = JSON.parse(match[1]);
+          if (Array.isArray(parsed)) {
+            questions = parsed.map((q) => String(q).trim()).filter(Boolean);
           }
-        } catch (_) {}
-
-        const error = new Error(errMsg);
-        error.status = response.status;
-        throw error;
-      }
-
-      const data = await response.json();
-      const text =
-        data &&
-        data.candidates &&
-        data.candidates[0] &&
-        data.candidates[0].content &&
-        data.candidates[0].content.parts
-          ? data.candidates[0].content.parts.map((p) => p.text || '').join('')
-          : '';
-
-      if (!text.trim()) {
-        throw new Error('AI 未回傳文字內容，請稍後再試或調整輸入。');
-      }
-
-      const sources = extractGroundingSources(data);
-      return { text: text.trim(), usedModel: cleanModel, sources };
-    }
-
-    async function callGeminiWithFallback(contents, customSystemInstruction, options = {}) {
-      const apiKey = getSavedApiKey();
-      const primaryModel = getSavedModel().replace(/^models\//, '');
-      if (!apiKey) {
-        throw new Error('尚未綁定 Google Gemini API Key，請先點擊右上角設定。');
-      }
-
-      const sysText = customSystemInstruction || SYSTEM_INSTRUCTION;
-      const candidates = [primaryModel, ...FALLBACK_MODELS.filter((m) => m !== primaryModel)];
-
-      let lastErr = null;
-      for (let i = 0; i < candidates.length; i++) {
-        const modelToTry = candidates[i];
-        try {
-          const res = await callSingleGeminiModel(apiKey, modelToTry, contents, sysText, options);
-          if (i > 0) {
-            showToast(`⚡ 已自動切換至相容模型：${res.usedModel}`);
-          }
-          return res;
-        } catch (err) {
-          lastErr = err;
-          if (err.status === 401 || err.status === 403) {
-            throw new Error('API Key 無效或權限不足，請檢查右上角金鑰設定。');
-          }
-          // 若開啟聯網搜尋時遇到 400（該模型不支援 google_search），嘗試下一個支援搜尋的模型
-          const canRetryNext =
-            err.status === 404 ||
-            err.status === 429 ||
-            (options.useSearch && err.status === 400);
-          if (!canRetryNext) {
-            throw err;
-          }
+        } catch (e) {
+          console.warn('Questions JSON parse fallback:', e);
         }
       }
 
-      // 若所有模型皆無法啟用 google_search，自動降級為一般模式以免流程中斷
-      if (options.useSearch) {
-        showToast('⚠️ 目前模型不支援即時搜尋，改以內建知識分析');
-        return await callGeminiWithFallback(contents, customSystemInstruction, {
-          ...options,
-          useSearch: false,
-        });
+      // 備援偵測：若模型忘了加 <QUESTIONS> 標籤，但回覆明顯是在反問問題而非完整腳本
+      const looksLikeScript = /(企劃卡|分鏡腳本|完整分鏡|版本\s*A|短版三行|串文\s*1)/.test(cleanText);
+      if (questions.length === 0 && !looksLikeScript && /[？?]/.test(cleanText)) {
+        const numberedLines = cleanText
+          .split('\n')
+          .map((l) => l.trim())
+          .filter((l) => /^\d+[\.、\)]\s*/.test(l) && l.length > 5);
+        if (numberedLines.length >= 1 && numberedLines.length <= 4) {
+          questions = numberedLines.map((l) => l.replace(/^\d+[\.、\)]\s*/, '').replace(/\*\*/g, '').trim());
+        }
       }
 
-      throw new Error(
-        (lastErr && lastErr.message) ||
-          '所有備援模型皆無法呼叫，請點右上角設定「偵測並載入可用模型」。'
-      );
+      return { cleanText, questions };
     }
 
-    // =========================================================================
-    // 9. 三階段流程：階段 1 搜尋分析 > 階段 2 確認業配規範 > 階段 3 產出內容
-    // =========================================================================
-    function renderResearchSources(sources) {
-      els.researchSources.innerHTML = '';
-      if (!Array.isArray(sources) || sources.length === 0) {
-        els.researchSources.classList.add('hidden');
+    function renderDynamicQuestionFields(questions) {
+      const qCard = document.getElementById('dynamicQuestionsCard');
+      const qContainer = document.getElementById('dynamicQuestionsContainer');
+      const qCountBadge = document.getElementById('questionCountBadge');
+      const followUpCard = document.getElementById('followUpCard');
+      const titleIcon = document.getElementById('resultTitleIcon');
+      const titleText = document.getElementById('resultTitleText');
+
+      state.pendingQuestions = questions;
+
+      if (!questions || questions.length === 0) {
+        if (qCard) qCard.classList.add('hidden');
+        if (qContainer) qContainer.innerHTML = '';
+        if (followUpCard) followUpCard.classList.remove('hidden');
+        if (titleIcon) titleIcon.textContent = '📝';
+        if (titleText) titleText.textContent = '生成結果';
         return;
       }
 
-      const label = document.createElement('p');
-      label.className = 'text-[11px] font-semibold text-mocha';
-      label.textContent = '🌐 網路搜尋參考來源：';
-      els.researchSources.appendChild(label);
+      if (titleIcon) titleIcon.textContent = '💬';
+      if (titleText) titleText.textContent = 'AI 想先確認幾個關鍵問題';
+      if (followUpCard) followUpCard.classList.add('hidden');
+      if (qCountBadge) qCountBadge.textContent = `共 ${questions.length} 題`;
 
-      const list = document.createElement('div');
-      list.className = 'flex flex-wrap gap-1.5';
-      sources.forEach((src) => {
-        const a = document.createElement('a');
-        a.href = src.uri;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.className = 'inline-block max-w-full truncate text-[11px] text-latte hover:text-latteDark bg-cream border border-borderSoft rounded-lg px-2 py-1 transition-colors';
-        a.textContent = `↗ ${src.title}`;
-        list.appendChild(a);
-      });
-
-      els.researchSources.appendChild(list);
-      els.researchSources.classList.remove('hidden');
-    }
-
-    async function runStage1Research(targetName, experience) {
-      const isStoreType = state.type === '美食' || state.type === '旅遊';
-
-      const promptLines = [
-        `你現在正執行【階段 1：商品／店家網路搜尋與深度分析】。`,
-        `請務必使用 Google 搜尋工具，仔細查詢以下目標的真實網路資料，切勿憑空編造，也先不要寫腳本或脆文。`,
-        `- 內容類型：${state.type}`,
-        `- 目標名稱：${targetName}`,
-      ];
-
-      if (experience) {
-        promptLines.push(`- 創作者提供的初步體驗參考：${experience}`);
+      if (qContainer) {
+        qContainer.innerHTML = questions
+          .map(
+            (q, idx) => `
+          <div class="rounded-2xl bg-cream/90 border border-borderSoft p-3 space-y-1.5">
+            <label for="dynQ_${idx}" class="block text-xs font-bold text-coffee leading-snug">
+              <span class="inline-block px-1.5 py-0.5 rounded-md bg-latte text-white text-[10px] mr-1">Q${idx + 1}</span>
+              ${escapeHtml(q)}
+            </label>
+            <textarea id="dynQ_${idx}" rows="2"
+              placeholder="輸入第 ${idx + 1} 題的真實體驗或想法..."
+              class="dyn-q-input w-full rounded-xl bg-white border border-borderSoft px-3 py-2 text-sm text-coffee placeholder:text-mocha/45 focus:outline-none focus:border-latte focus:ring-2 focus:ring-latte/20 transition resize-none"></textarea>
+          </div>
+        `
+          )
+          .join('');
       }
 
-      if (isStoreType) {
-        promptLines.push(
-          `\n因為這是「${state.type}（店家／景點）」類型，請搜尋並精準整理以下 5 項分析（Markdown 格式）：`,
-          `1. **店家／景點基本資料與販售項目**：地點／區域、主打賣什麼商品或招牌必點菜色、價位區間、營業／排隊特色。`,
-          `2. **網路真實評價彙整（好評 vs 負評／雷點）**：整理 Google 評論、Dcard、PTT、Threads 或部落格上大家最常誇獎的點，以及常見缺點（如排隊久、停車難、份量、價格等）。`,
-          `3. **核心特色與差異化賣點**：這家店最吸睛、最適合拍短影音的畫面或「去了才知道」的反差點。`,
-          `4. **最適合的 TA 與消費情境**：什麼人、什麼時候去最有感（例如下班聚餐、約會、帶爸媽、半夜嘴饞）。`,
-          `5. **查無資料／待確認項目**：網路上查不到或有落差的資訊，直接標註「待確認」。`
-        );
-      } else {
-        promptLines.push(
-          `\n因為這是「${state.type}（產品）」類型，請搜尋並精準整理以下 5 項分析（Markdown 格式）：`,
-          `1. **商品定位與核心功能**：這項產品是什麼、主打解決什麼生活痛點、核心規格或特色（講白話，不要照抄官網文宣）。`,
-          `2. **網路真實評價彙整（好評 vs 缺點／不適合誰）**：整理 Dcard、PTT、Threads、電商評價中網友最推的點，以及真實吐槽點或勸退點。`,
-          `3. **市場價格與競品對比**：一般售價區間、跟同類型產品相比的優勢或反差感。`,
-          `4. **最適合的 TA 與使用場景**：最容易被燒到的族群與具體困擾情境。`,
-          `5. **查無資料／待確認項目**：若產品太新或網路資訊不足，請誠實標註「待確認」，絕對不要自己編造。`
-        );
+      if (qCard) {
+        qCard.classList.remove('hidden');
+        setTimeout(() => {
+          qCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 150);
       }
-
-      const stage1Contents = [{ role: 'user', parts: [{ text: promptLines.join('\n') }] }];
-      const stage1Sys =
-        '你是專業的自媒體選品與市場調研分析師。你必須先透過 Google 搜尋查證商品或店家的真實資料、販售項目與網路評價，整理出客觀、精準、不造假的分析報告。查不到的細節一律標註「待確認」。';
-
-      return await callGeminiWithFallback(stage1Contents, stage1Sys, {
-        useSearch: true,
-        temperature: 0.35,
-      });
     }
 
-    function buildBriefFileParts() {
-      const textChunks = [];
-      const mediaParts = [];
+    // 為「另外 3 個開頭鉤子備選」自動加上「✨ 選這版」按鈕，點擊即用該開頭重寫 Reels 腳本
+    function attachHookSelectButtons(containerEl) {
+      if (!containerEl) return;
+      const headings = Array.from(containerEl.querySelectorAll('h1, h2, h3, h4, p, strong'));
+      let targetList = null;
 
-      state.uploadedFiles.forEach((f) => {
-        if ((f.kind === 'docx' || f.kind === 'text') && f.textContent) {
-          textChunks.push(`--- 📎 檔案：${f.name} ---\n${f.textContent}\n--- 檔案結束 ---`);
-        } else if ((f.kind === 'image' || f.kind === 'pdf') && f.base64) {
-          mediaParts.push({
-            inline_data: {
-              mime_type: f.mimeType,
-              data: f.base64,
-            },
-          });
+      for (const el of headings) {
+        const text = (el.textContent || '').trim();
+        if (/(開頭鉤子備選|開頭備選|鉤子備選|開頭.*備選)/.test(text) && text.length < 40) {
+          let sibling = el.tagName === 'STRONG' && el.parentElement ? el.parentElement.nextElementSibling : el.nextElementSibling;
+          while (sibling) {
+            if (sibling.tagName === 'OL' || sibling.tagName === 'UL') {
+              targetList = sibling;
+              break;
+            }
+            if (/^H[1-4]$/.test(sibling.tagName)) break;
+            sibling = sibling.nextElementSibling;
+          }
+          if (targetList) break;
         }
+      }
+
+      if (!targetList) return;
+      const items = Array.from(targetList.querySelectorAll(':scope > li'));
+      items.forEach((li, idx) => {
+        if (li.querySelector('.select-hook-btn')) return;
+        const hookText = (li.textContent || '').trim();
+        if (!hookText) return;
+
+        const btnWrap = document.createElement('div');
+        btnWrap.className = 'mt-1.5 mb-1';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'select-hook-btn inline-flex items-center gap-1 px-3 py-1 rounded-full bg-latte/15 border border-latte/40 text-[11px] font-bold text-latteDark hover:bg-latte hover:text-white active:scale-95 transition';
+        btn.textContent = '✨ 選這版';
+        btn.addEventListener('click', () => {
+          const prompt = `我要選擇第 ${idx + 1} 個開頭鉤子備選：「${hookText}」。請直接用這個開頭重新撰寫完整的 Reels 腳本（包含更新後的企劃卡開頭、完整分鏡腳本表與「### 純口說稿」），確保整段節奏順暢且符合我的口語風格！`;
+          sendConversationTurn(prompt, `✨ 正在用「備選 ${idx + 1}」重新撰寫 Reels 腳本與口說稿...`);
+        });
+        btnWrap.appendChild(btn);
+        li.appendChild(btnWrap);
       });
-
-      return { textChunks, mediaParts };
     }
 
-    async function runStage2ReadBrief(researchText) {
-      const { textChunks, mediaParts } = buildBriefFileParts();
-      const must = els.briefMust.value.trim();
-      const forbidden = els.briefForbidden.value.trim();
-      const claims = els.briefClaims.value.trim();
+    // 擷取並顯示「單獨口說稿（提詞機專用）」卡片
+    function extractAndRenderVoiceover(cleanText, containerEl) {
+      const voiceoverCard = document.getElementById('voiceoverCard');
+      const voiceoverContent = document.getElementById('voiceoverContent');
+      if (!voiceoverCard || !voiceoverContent) return;
 
-      const instructionLines = [
-        '你現在正執行【階段 2：業配規範完整閱讀與確認】。',
-        '請逐字逐頁、完整閱讀使用者上傳的所有圖片、PDF、文件與手動填寫的品牌規範，並對照【階段 1 商品／店家分析】，切勿開始寫腳本或脆文。',
-        '請精準整理成以下結構化清單（Markdown 格式）：',
-        '1. **品牌與產品核心資訊**（品名、活動檔期、優惠／折扣碼、指定連結）',
-        '2. **必講重點與指定話術**（逐條列出，不可遺漏）',
-        '3. **指定畫面／拍攝要求**（若有）',
-        '4. **指定標籤／@帳號／Hashtag**',
-        '5. **禁講詞彙與宣稱限制**（不可說的詞、不可比較的對象、法規或療效限制）',
-        '6. **真實原則與市場評價衝突提醒**（檢查品牌要求是否與階段 1 查到的事實或創作者真實原則衝突）',
-      ];
+      let voiceoverText = '';
 
-      if (must) instructionLines.push(`\n使用者手動補充必講：${must}`);
-      if (forbidden) instructionLines.push(`使用者手動補充禁講：${forbidden}`);
-      if (claims) instructionLines.push(`使用者手動補充宣稱限制：${claims}`);
-      if (textChunks.length > 0) {
-        instructionLines.push('\n以下為上傳之文件文字內容：\n' + textChunks.join('\n\n'));
-      }
-      if (researchText) {
-        instructionLines.push(`\n【參考：階段 1 商品／店家分析摘要】\n${researchText}`);
+      // 優先從 AI 輸出的「### 純口說稿」段落擷取
+      const sectionRegex = /(?:^|\n)#{1,4}\s*(?:[\d\.\-、]*\s*)?(?:🎙️\s*)?(?:純口說稿|單獨口說稿|完整口說稿)[^\n]*\n([\s\S]*?)(?=\n#{1,4}\s|\n\*\*[\d一二三四五六七八]+[\.\)、]|\n---|$)/;
+      const secMatch = (cleanText || '').match(sectionRegex);
+      if (secMatch && secMatch[1]) {
+        voiceoverText = secMatch[1]
+          .replace(/^>\s?/gm, '')
+          .replace(/\*\*/g, '')
+          .trim();
       }
 
-      const stage2Contents = [
-        {
-          role: 'user',
-          parts: [{ text: instructionLines.join('\n') }, ...mediaParts],
-        },
-      ];
-
-      const stage2Sys = '你是嚴謹的業配 Brief 規範解析專家。你只負責逐字完整閱讀所有品牌規範並精準提取合作限制，不遺漏任何細節，也不自行編造。';
-      return await callGeminiWithFallback(stage2Contents, stage2Sys, { temperature: 0.25 });
-    }
-
-    function buildGenerationPrompt(researchText, parsedBriefText) {
-      const targetName = els.targetNameInput.value.trim();
-      const experience = els.experienceInput.value.trim() || '（未額外補充個人體驗，請以階段 1 查到的真實特色與網友公認賣點切入，凡涉及我個人未說過的體驗或細節請標「待確認」）';
-      const promo = els.promoInput.value.trim() || '無';
-      const emotion = els.emotionInput.value.trim() || '隨機';
-      const duration = els.durationInput.value.trim() || '30–60 秒';
-
-      const promptLines = [
-        `你現在正執行【階段 3：正式生成原創內容】。請嚴格根據【階段 1 商品／店家深度分析】與【階段 2 業配規範（若有）】，用蓋文（Gavin）的專屬風格產出完整內容。`,
-        `- 要哪種：${state.mode}`,
-        `- 類型：${state.type}`,
-        `- 產品或店家名稱：${targetName}`,
-        `- 我的真實體驗：${experience}`,
-        `- 價格／活動／連結：${promo}`,
-        `- 想用的情緒或引擎：${emotion}`,
-      ];
-
-      if (state.mode === '寫 Reels' || state.mode === '兩個都要') {
-        promptLines.push(`- Reels 目標秒數：${duration}`);
-      }
-
-      if (researchText) {
-        promptLines.push(
-          `\n【已完成之階段 1：商品／店家網路搜尋與深度分析（請充分運用裡面的招牌商品、真實特色、網友評價與痛點來寫，切勿脫離事實）】\n${researchText}\n【階段 1 分析結束】`
-        );
-      }
-
-      if (state.isSponsor) {
-        promptLines.push(`- 是否業配：是（請嚴格遵守業配規則並於最後附【品牌需求對照表】）`);
-        if (parsedBriefText) {
-          promptLines.push(
-            `\n【已完成之階段 2：業配規範完整確認清單（務必 100% 遵守且不可遺漏）】\n${parsedBriefText}\n【階段 2 規範結束】`
+      // 備援：若 AI 未單獨給段落，自動從分鏡腳本表的「口播」欄位串接純口語文字
+      if (!voiceoverText && containerEl) {
+        const tables = containerEl.querySelectorAll('table');
+        for (const table of tables) {
+          const headers = Array.from(table.querySelectorAll('thead th, tr:first-child th, tr:first-child td')).map((th) =>
+            (th.textContent || '').trim()
           );
-        } else {
-          const must = els.briefMust.value.trim();
-          const forbidden = els.briefForbidden.value.trim();
-          const claims = els.briefClaims.value.trim();
-          if (must) promptLines.push(`  - 必講：${must}`);
-          if (forbidden) promptLines.push(`  - 禁講：${forbidden}`);
-          if (claims) promptLines.push(`  - 宣稱限制：${claims}`);
-        }
-      } else {
-        promptLines.push(`- 是否業配：否`);
-      }
-
-      promptLines.push(
-        `\n【原創與真實性鐵律】請完全消化上述分析與規範，100% 以蓋文（Gavin）真實口語原創撰寫，嚴禁照抄廠商公版文案或網路既有腳本；未確認的個人體驗、價格、折扣或連結請誠實標註「待確認」，並在自我檢查中附上原創確認。`
-      );
-
-      return [{ text: promptLines.join('\n') }];
-    }
-
-    function appendMessageBubble(role, contentText) {
-      const wrapper = document.createElement('div');
-
-      if (role === 'user') {
-        wrapper.className = 'flex justify-end';
-        const bubble = document.createElement('div');
-        bubble.className = 'max-w-[88%] bg-milkTea border border-borderSoft text-coffee text-xs leading-relaxed px-3.5 py-2.5 rounded-2xl rounded-tr-sm whitespace-pre-wrap break-words';
-        bubble.textContent = contentText;
-        wrapper.appendChild(bubble);
-      } else {
-        wrapper.className = 'bg-card border border-borderSoft rounded-3xl p-4 shadow-soft overflow-hidden';
-        wrapper.appendChild(renderMarkdownSafe(contentText));
-      }
-
-      els.chatThread.appendChild(wrapper);
-      wrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function setLoadingState(loading, customMsg) {
-      state.isLoading = loading;
-      els.generateBtn.disabled = loading;
-      els.sendFollowUpBtn.disabled = loading;
-      els.quickRefineBtns.forEach((b) => (b.disabled = loading));
-
-      if (loading) {
-        els.loadingText.textContent = customMsg || '正在用蓋文的語氣構思原創內容...';
-        els.loadingCard.classList.remove('hidden');
-        els.refinePanel.classList.add('hidden');
-        els.loadingCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        els.loadingCard.classList.add('hidden');
-        if (state.conversationHistory.length > 0) {
-          els.refinePanel.classList.remove('hidden');
+          const voColIndex = headers.findIndex((h) => /(口播|口說|旁白|台詞)/.test(h));
+          if (voColIndex !== -1) {
+            const rows = Array.from(table.querySelectorAll('tbody tr'));
+            const lines = rows
+              .map((tr) => {
+                const cells = tr.querySelectorAll('td');
+                return cells[voColIndex] ? (cells[voColIndex].textContent || '').trim() : '';
+              })
+              .filter((line) => line && !/^[\-—無]+$/.test(line));
+            if (lines.length > 0) {
+              voiceoverText = lines.join('\n');
+              break;
+            }
+          }
         }
       }
+
+      state.lastVoiceoverText = voiceoverText;
+      if (voiceoverText) {
+        voiceoverContent.textContent = voiceoverText;
+        voiceoverCard.classList.remove('hidden');
+      } else {
+        voiceoverContent.textContent = '';
+        voiceoverCard.classList.add('hidden');
+      }
     }
 
-    function updateUsedModelBadge(modelName) {
-      if (!modelName) {
-        els.usedModelBadge.classList.add('hidden');
-        return;
+    function displayResultOutput(rawText, modelUsed) {
+      const resultCard = document.getElementById('resultCard');
+      const resultContent = document.getElementById('resultContent');
+      const usedModelBadge = document.getElementById('usedModelBadge');
+
+      const { cleanText, questions } = extractQuestionsFromResponse(rawText);
+      state.lastRawOutput = cleanText;
+
+      if (resultCard) resultCard.classList.remove('hidden');
+      if (resultContent) {
+        resultContent.innerHTML = renderMarkdown(cleanText);
+        attachHookSelectButtons(resultContent);
       }
-      els.usedModelBadge.textContent = `🤖 ${modelName}`;
-      els.usedModelBadge.classList.remove('hidden');
+      if (usedModelBadge && modelUsed) {
+        usedModelBadge.textContent = modelUsed;
+        usedModelBadge.classList.remove('hidden');
+      }
+
+      if (questions.length > 0) {
+        document.getElementById('voiceoverCard')?.classList.add('hidden');
+      } else {
+        extractAndRenderVoiceover(cleanText, resultContent);
+      }
+
+      renderDynamicQuestionFields(questions);
     }
 
     // =========================================================================
-    // 10. 主流程：三階段生成（分析商品/店家 > 確認業配規範 > 給出內容）與多輪微調
+    // 8. 三階段核心執行流程：1. 搜尋分析 → 2. 業配核對 → 3. 產出內容
     // =========================================================================
-    async function handleGenerate() {
-      if (state.isLoading) return;
+    async function runThreeStageWorkflow() {
+      if (state.isBusy) return;
+
+      const subjectName = (document.getElementById('subjectNameInput')?.value || '').trim();
+      const experience = (document.getElementById('experienceInput')?.value || '').trim();
+      const promo = (document.getElementById('promoInput')?.value || '').trim();
+      const engine = document.getElementById('engineSelect')?.value || '隨機';
+      const sponsorMust = (document.getElementById('sponsorMustInput')?.value || '').trim();
+      const sponsorBan = (document.getElementById('sponsorBanInput')?.value || '').trim();
+      const sponsorClaim = (document.getElementById('sponsorClaimInput')?.value || '').trim();
+
+      const sponsorBriefParts = [];
+      if (sponsorMust) sponsorBriefParts.push(`【必講重點】${sponsorMust}`);
+      if (sponsorBan) sponsorBriefParts.push(`【禁講內容】${sponsorBan}`);
+      if (sponsorClaim) sponsorBriefParts.push(`【宣稱限制】${sponsorClaim}`);
+      const sponsorBriefText = sponsorBriefParts.join('\n');
 
       if (!getSavedApiKey()) {
         showToast('請先綁定 Google Gemini API 金鑰');
-        openSettingsModal();
+        openApiModal();
+        return;
+      }
+      if (!subjectName) {
+        showToast('請先輸入「3. 產品或店家名稱」');
+        document.getElementById('subjectNameInput')?.focus();
         return;
       }
 
-      const targetName = els.targetNameInput.value.trim();
-      const experience = els.experienceInput.value.trim();
-      if (!targetName) {
-        showToast('請先輸入產品或店家名稱');
-        els.targetNameInput.focus();
-        return;
-      }
+      // 重置畫面狀態
+      state.conversationHistory = [];
+      state.stage1Summary = '';
+      state.stage2Summary = '';
+      state.pendingQuestions = [];
+      state.lastVoiceoverText = '';
 
-      const hasManualBrief =
-        els.briefMust.value.trim().length > 0 ||
-        els.briefForbidden.value.trim().length > 0 ||
-        els.briefClaims.value.trim().length > 0;
-      const hasSponsorStep =
-        state.isSponsor && (state.uploadedFiles.length > 0 || hasManualBrief);
+      document.getElementById('workflowStepper')?.classList.remove('hidden');
+      document.getElementById('stage1Card')?.classList.add('hidden');
+      document.getElementById('stage2Card')?.classList.add('hidden');
+      document.getElementById('resultCard')?.classList.add('hidden');
+      document.getElementById('voiceoverCard')?.classList.add('hidden');
+      document.getElementById('dynamicQuestionsCard')?.classList.add('hidden');
+      document.getElementById('followUpCard')?.classList.add('hidden');
 
-      els.chatThread.innerHTML = '';
-      els.researchCard.classList.add('hidden');
-      els.researchContent.innerHTML = '';
-      els.researchSources.innerHTML = '';
-      els.researchSources.classList.add('hidden');
-      toggleResearchCard(false);
-
-      els.briefAnalysisCard.classList.add('hidden');
-      els.briefAnalysisContent.innerHTML = '';
-      toggleBriefAnalysisCard(false);
-
-      els.resultArea.classList.remove('hidden');
-      updateUsedModelBadge('');
+      setStepStatus(1, 'active', '搜尋分析中...');
+      setStepStatus(2, 'wait', state.isSponsor ? '等待中' : '非業配略過');
+      setStepStatus(3, 'wait', '等待中');
 
       try {
-        // -------------------------------------------------------------------
-        // 階段 1：上網搜尋並深度分析商品／店家（必執行）
-        // -------------------------------------------------------------------
-        updatePipelineStep(1, hasSponsorStep);
-        const searchHint =
-          state.type === '美食' || state.type === '旅遊'
-            ? `階段 1/3：正在搜尋「${targetName}」的販售項目、特色與網路真實評價...`
-            : `階段 1/3：正在搜尋「${targetName}」的商品特色、評價與痛點分析...`;
-        setLoadingState(true, searchHint);
+        // ---------------- 階段 1：聯網搜尋與分析商品／店家 ----------------
+        setLoadingState(true, `🔍 階段 1/3：正在上網搜尋並分析「${subjectName}」的特色與真實評價...`);
 
-        const stage1Result = await runStage1Research(targetName, experience);
-        const researchText = stage1Result.text;
+        const isStoreType = state.category === '美食' || state.category === '旅遊';
+        const stage1Prompt = isStoreType
+          ? `請使用網路搜尋仔細調查「${subjectName}」（內容類型：${state.category}），並整理成簡明結構化分析報告（繁體中文）：
+1. **店家／景點基本定位與招牌販售項目**（必點菜單、特色體驗、大概價位區間）
+2. **網路真實好評亮點**（Google 評論、Dcard、PTT、社群網友最常稱讚的點）
+3. **網路真實負評／注意事項**（排隊狀況、服務、偏油偏甜、停車或預約雷點）
+4. **最適合的目標客群（TA）與切入情境**（什麼人、什麼時候去最有感）
+注意：僅列出網路可查證的客觀資料，查不到的項目請標示「網路資料有限」。`
+          : `請使用網路搜尋仔細調查商品「${subjectName}」（內容類型：${state.category}），並整理成簡明結構化分析報告（繁體中文）：
+1. **產品定位與核心規格／特色**（它到底是什麼產品、主打解決什麼生活麻煩）
+2. **網路真實好評亮點**（開箱評測、網友公認最香／最神的點）
+3. **網路真實缺點／不適合誰**（重量、價格、限制、網友吐槽點）
+4. **常見市價區間與最適合的 TA 切角**
+注意：僅列出網路可查證的客觀資料，查不到的項目請標示「網路資料有限」。`;
 
-        els.researchContent.innerHTML = '';
-        els.researchContent.appendChild(renderMarkdownSafe(researchText));
-        renderResearchSources(stage1Result.sources);
-        els.researchCard.classList.remove('hidden');
-        toggleResearchCard(true);
-        updateUsedModelBadge(stage1Result.usedModel);
+        const stage1Res = await callGeminiAPI({
+          contents: [{ role: 'user', parts: [{ text: stage1Prompt }] }],
+          useSearch: true,
+          temperature: 0.3,
+        });
 
-        // -------------------------------------------------------------------
-        // 階段 2：確認業配規範（若有開啟業配並提供檔案或手動規範）
-        // -------------------------------------------------------------------
-        let parsedBriefText = '';
-        if (hasSponsorStep) {
-          updatePipelineStep(2, true);
-          const briefHint =
-            state.uploadedFiles.length > 0
-              ? `階段 2/3：正在完整閱讀 ${state.uploadedFiles.length} 份業配檔案與品牌規範...`
-              : '階段 2/3：正在整理與確認業配品牌規範...';
-          setLoadingState(true, briefHint);
+        state.stage1Summary = stage1Res.text;
+        const stage1Card = document.getElementById('stage1Card');
+        const stage1Content = document.getElementById('stage1Content');
+        const stage1Sources = document.getElementById('stage1Sources');
+        const stage1SourceLinks = document.getElementById('stage1SourceLinks');
 
-          const stage2Result = await runStage2ReadBrief(researchText);
-          parsedBriefText = stage2Result.text;
+        if (stage1Content) stage1Content.innerHTML = renderMarkdown(stage1Res.text);
+        if (stage1Sources && stage1SourceLinks) {
+          if (stage1Res.sources && stage1Res.sources.length > 0) {
+            stage1Sources.classList.remove('hidden');
+            stage1SourceLinks.innerHTML = stage1Res.sources
+              .slice(0, 6)
+              .map(
+                (s) =>
+                  `<a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" class="text-[11px] px-2.5 py-1 rounded-full bg-cream border border-borderSoft text-latteDark underline truncate max-w-[200px]">${escapeHtml(s.title)}</a>`
+              )
+              .join('');
+          } else {
+            stage1Sources.classList.add('hidden');
+          }
+        }
+        if (stage1Card) stage1Card.classList.remove('hidden');
+        setStepStatus(1, 'done', '分析完成');
 
-          els.briefAnalysisContent.innerHTML = '';
-          els.briefAnalysisContent.appendChild(renderMarkdownSafe(parsedBriefText));
-          els.briefAnalysisCard.classList.remove('hidden');
-          toggleBriefAnalysisCard(true);
-          updateUsedModelBadge(stage2Result.usedModel);
+        // ---------------- 階段 2：業配檔案完整閱讀與規範核對 ----------------
+        const hasSponsorInputs = state.isSponsor && (state.uploadedFiles.length > 0 || sponsorBriefText.length > 0);
+        if (hasSponsorInputs) {
+          setStepStatus(2, 'active', '閱讀規範中...');
+          setLoadingState(true, '📋 階段 2/3：正在完整閱讀業配檔案與圖片，核對所有品牌規範...');
+
+          const stage2Parts = [];
+          let fileTextDump = '';
+
+          state.uploadedFiles.forEach((f) => {
+            if (f.kind === 'image' || f.kind === 'pdf') {
+              stage2Parts.push({
+                inlineData: { mimeType: f.mimeType, data: f.dataBase64 },
+              });
+            } else if (f.kind === 'text' && f.textContent) {
+              fileTextDump += `\n\n【附加檔案：${f.name}】\n${f.textContent}`;
+            }
+          });
+
+          stage2Parts.push({
+            text: `請先完整閱讀以上所有業配圖片／PDF 檔案與下方文字，並對照【階段 1 商品／店家調研結果】，整理出一份「業配規範完整解析清單」：
+1. **必講項目清單**（必提賣點、指定話術、指定畫面、@帳號、hashtag、折扣碼、連結、活動檔期）
+2. **禁講與避雷項目**（不可提的詞、競品限制、不可承諾的效果）
+3. **宣稱與合規限制**（功效、數字、排名、醫療保健法規提醒）
+4. **潛在衝突檢查**（品牌要求是否有與「真實原則」衝突的地方，需特別提醒蓋文）
+
+【手動補充的品牌規範】：
+${sponsorBriefText || '（無手動補充，請以上傳檔案為主）'}
+${fileTextDump}
+
+【階段 1 商品／店家調研摘要】：
+${state.stage1Summary}`,
+          });
+
+          const stage2Res = await callGeminiAPI({
+            contents: [{ role: 'user', parts: stage2Parts }],
+            useSearch: false,
+            temperature: 0.2,
+          });
+
+          state.stage2Summary = stage2Res.text;
+          const stage2Card = document.getElementById('stage2Card');
+          const stage2Content = document.getElementById('stage2Content');
+          if (stage2Content) stage2Content.innerHTML = renderMarkdown(stage2Res.text);
+          if (stage2Card) stage2Card.classList.remove('hidden');
+          setStepStatus(2, 'done', '規範已確認');
+        } else {
+          setStepStatus(2, 'skip', state.isSponsor ? '未附規範' : '非業配');
         }
 
-        // -------------------------------------------------------------------
-        // 階段 3：正式生成原創 Reels 腳本與／或 Threads 脆文
-        // -------------------------------------------------------------------
-        updatePipelineStep(3, hasSponsorStep);
-        setLoadingState(
-          true,
-          hasSponsorStep
-            ? '階段 3/3：已完成商品分析與業配規範確認，正在生成蓋文專屬原創內容...'
-            : '階段 3/3：已完成商品／店家深度分析，正在生成蓋文專屬原創內容...'
-        );
+        // ---------------- 階段 3：依規則產出最終內容（或提出關鍵問題） ----------------
+        setStepStatus(3, 'active', '撰寫中...');
+        setLoadingState(true, '✨ 階段 3/3：正用蓋文的口語風格為你撰寫專屬內容...');
 
-        const userParts = buildGenerationPrompt(researchText, parsedBriefText);
-        state.conversationHistory = [{ role: 'user', parts: userParts }];
+        const stage3UserPrompt = `以下是這次的創作任務與前置調研資料，請嚴格遵守你的專屬規則執行：
 
-        const stage3Result = await callGeminiWithFallback(state.conversationHistory);
-        state.conversationHistory.push({
-          role: 'model',
-          parts: [{ text: stage3Result.text }],
+【本次需求】
+- 要寫哪種：${state.platform}
+- 內容類型：${state.category}
+- 產品或店家名稱：${subjectName}
+- 蓋文的真實體驗／切角：${experience || '（尚未提供個人體驗）'}
+- 價格／活動／連結／指定秒數：${promo || '無'}
+- 情緒／引擎偏好：${engine}
+- 是否為業配合作：${state.isSponsor ? '是（務必嚴格遵守階段 2 規範並附品牌需求對照表與合作標示提醒）' : '否'}
+
+【階段 1：商品／店家網路調研結果】
+${state.stage1Summary}
+
+${
+  state.stage2Summary
+    ? `【階段 2：已完整閱讀之業配規範清單】\n${state.stage2Summary}\n`
+    : ''
+}
+【執行指示】
+1. 你已經透過階段 1 知道這是什麼商品／店家了，絕對不要再問我「這是什麼產品」或「這家店賣什麼」。
+2. 如果我已經提供了真實體驗，請直接產出完整、100% 原創且符合格式的內容（若有寫 Reels，務必包含「### 純口說稿」與「### 另外 3 個開頭鉤子備選」）。
+3. 如果我還沒提供個人真實體驗（標示「尚未提供個人體驗」），為了遵守不編造體驗的真實原則，請先只問最關鍵的 1～3 個問題（例如：你實際用／吃過覺得最神的一點、真實缺點或不適合誰、想拍給哪種人看），並在回覆最尾端加上 <QUESTIONS>["問題1","問題2"]</QUESTIONS> 格式標記，等我填完再出完整稿。`;
+
+        state.conversationHistory = [{ role: 'user', parts: [{ text: stage3UserPrompt }] }];
+
+        const stage3Res = await callGeminiAPI({
+          contents: state.conversationHistory,
+          systemInstruction: SYSTEM_INSTRUCTION,
+          useSearch: false,
+          temperature: 0.78,
         });
-        state.latestAiMarkdown = stage3Result.text;
 
-        updatePipelineStep(4, hasSponsorStep);
-        updateUsedModelBadge(stage3Result.usedModel);
-        appendMessageBubble('model', stage3Result.text);
-        showToast('✨ 三階段分析與內容生成完成！');
+        state.conversationHistory.push({ role: 'model', parts: [{ text: stage3Res.text }] });
+        displayResultOutput(stage3Res.text, stage3Res.modelUsed);
+
+        if (state.pendingQuestions.length > 0) {
+          setStepStatus(3, 'active', '等待你回答');
+        } else {
+          setStepStatus(3, 'done', '已完成');
+        }
       } catch (err) {
-        appendMessageBubble('model', `⚠️ **生成失敗**\n\n${err.message}`);
-        showToast('生成失敗，請確認 API 設定或稍後再試');
+        console.error(err);
+        showToast(`⚠️ ${err.message}`, 4000);
+        setStepStatus(3, 'wait', '發生錯誤');
       } finally {
         setLoadingState(false);
       }
     }
 
-    async function handleFollowUp(text) {
-      if (state.isLoading) return;
-      const cleanText = (text || '').trim();
-      if (!cleanText) return;
-
+    // 多輪追問／送出動態問答答案／選開頭備選重寫
+    async function sendConversationTurn(userMessage, loadingMsg = '✨ AI 正在依你的需求重新撰寫...') {
+      if (state.isBusy || !userMessage.trim()) return;
       if (!getSavedApiKey()) {
         showToast('請先綁定 Google Gemini API 金鑰');
-        openSettingsModal();
+        openApiModal();
         return;
       }
 
-      appendMessageBubble('user', cleanText);
-      state.conversationHistory.push({
-        role: 'user',
-        parts: [{ text: cleanText }],
-      });
-      els.followUpInput.value = '';
+      setLoadingState(true, loadingMsg);
+      setStepStatus(3, 'active', '生成中...');
 
-      setLoadingState(true, '正在依你的要求原創重寫中...');
       try {
-        const result = await callGeminiWithFallback(state.conversationHistory);
-        state.conversationHistory.push({
-          role: 'model',
-          parts: [{ text: result.text }],
+        state.conversationHistory.push({ role: 'user', parts: [{ text: userMessage }] });
+
+        const res = await callGeminiAPI({
+          contents: state.conversationHistory,
+          systemInstruction: SYSTEM_INSTRUCTION,
+          useSearch: false,
+          temperature: 0.78,
         });
-        state.latestAiMarkdown = result.text;
-        updateUsedModelBadge(result.usedModel);
-        appendMessageBubble('model', result.text);
+
+        state.conversationHistory.push({ role: 'model', parts: [{ text: res.text }] });
+        displayResultOutput(res.text, res.modelUsed);
+        setStepStatus(3, state.pendingQuestions.length > 0 ? 'active' : 'done', state.pendingQuestions.length > 0 ? '等待回答' : '已完成');
+
+        document.getElementById('resultCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
+        console.error(err);
         state.conversationHistory.pop();
-        appendMessageBubble('model', `⚠️ **微調失敗**\n\n${err.message}`);
+        showToast(`⚠️ ${err.message}`, 4000);
       } finally {
         setLoadingState(false);
       }
     }
 
     // =========================================================================
-    // 11. 事件綁定與初始化
+    // 9. API Modal 控制與 DOM 事件綁定
     // =========================================================================
-    function bindEvents() {
-      // 設定彈窗事件
-      els.openSettingsBtn.addEventListener('click', openSettingsModal);
-      els.bannerBindBtn.addEventListener('click', openSettingsModal);
-      els.closeSettingsBtn.addEventListener('click', closeSettingsModal);
-      els.settingsModal.addEventListener('click', (e) => {
-        if (e.target === els.settingsModal) closeSettingsModal();
-      });
+    function openApiModal() {
+      const modal = document.getElementById('apiModal');
+      const keyInput = document.getElementById('apiKeyInput');
+      const modelSelect = document.getElementById('modelSelect');
+      const customInput = document.getElementById('customModelInput');
 
-      els.toggleKeyVisibility.addEventListener('click', () => {
-        const isPwd = els.apiKeyInput.type === 'password';
-        els.apiKeyInput.type = isPwd ? 'text' : 'password';
-        els.toggleKeyVisibility.textContent = isPwd ? '隱藏' : '顯示';
-      });
-
-      els.modelSelect.addEventListener('change', syncCustomModelVisibility);
-      els.fetchModelsBtn.addEventListener('click', handleFetchAvailableModels);
-
-      els.saveSettingsBtn.addEventListener('click', () => {
-        const key = els.apiKeyInput.value.trim();
-        const selectedVal = els.modelSelect.value;
-        const customVal = els.customModelInput.value.trim();
-
-        if (selectedVal === '__custom__' && !customVal) {
-          showToast('請輸入自訂模型名稱');
-          els.customModelInput.focus();
-          return;
-        }
-
-        if (key) {
-          localStorage.setItem(STORAGE_KEY_API, key);
+      if (keyInput) keyInput.value = getSavedApiKey();
+      const savedModel = localStorage.getItem(STORAGE_KEY_MODEL) || 'gemini-2.5-flash';
+      if (modelSelect) {
+        const exists = Array.from(modelSelect.options).some((o) => o.value === savedModel);
+        if (exists) {
+          modelSelect.value = savedModel;
         } else {
-          localStorage.removeItem(STORAGE_KEY_API);
+          modelSelect.value = 'custom';
+          if (customInput) customInput.value = savedModel;
         }
-        localStorage.setItem(STORAGE_KEY_MODEL, selectedVal);
-        if (selectedVal === '__custom__') {
-          localStorage.setItem(STORAGE_KEY_CUSTOM_MODEL, customVal);
+      }
+      if (customInput) {
+        const isCustom = modelSelect?.value === 'custom';
+        customInput.classList.toggle('hidden', !isCustom);
+        if (isCustom && !customInput.value) {
+          customInput.value = localStorage.getItem(STORAGE_KEY_CUSTOM_MODEL) || '';
         }
+      }
 
-        updateApiStatusUI();
-        closeSettingsModal();
-        showToast(key ? '✅ API 金鑰與模型設定已儲存' : '已更新設定（尚未綁定金鑰）');
-      });
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
 
-      els.clearKeyBtn.addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY_API);
-        els.apiKeyInput.value = '';
-        updateApiStatusUI();
-        showToast('已清除本機儲存的 API 金鑰');
-      });
+    function closeApiModal() {
+      const modal = document.getElementById('apiModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
 
-      // 模式與類型選擇
-      els.modePills.forEach((btn) => {
+    function bindPillGroup(selector, onSelect) {
+      const buttons = document.querySelectorAll(selector);
+      buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.mode = btn.dataset.value;
-          updatePillSelection(els.modePills, state.mode);
+          buttons.forEach((b) => {
+            b.classList.remove('bg-latte', 'text-white', 'border-latte', 'shadow-pill');
+            b.classList.add('bg-milkTea/50', 'border-borderSoft', 'text-mocha');
+          });
+          btn.classList.remove('bg-milkTea/50', 'border-borderSoft', 'text-mocha');
+          btn.classList.add('bg-latte', 'text-white', 'border-latte', 'shadow-pill');
+          onSelect(btn.getAttribute('data-value'));
         });
       });
+    }
 
-      els.typePills.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.type = btn.dataset.value;
-          updatePillSelection(els.typePills, state.type);
-        });
-      });
+    document.addEventListener('DOMContentLoaded', () => {
+      generateAppIcons();
+      updateApiStatusUI();
 
-      // 業配開關與進階折疊
-      els.sponsorToggle.addEventListener('click', toggleSponsor);
-      els.sponsorToggle.addEventListener('keydown', (e) => {
+      // 平台與內容類型選擇
+      bindPillGroup('.platform-btn', (val) => { state.platform = val; });
+      bindPillGroup('.category-btn', (val) => { state.category = val; });
+
+      // 業配開關
+      const sponsorToggle = document.getElementById('sponsorToggle');
+      const sponsorCollapse = document.getElementById('sponsorCollapse');
+      const toggleSponsor = () => {
+        state.isSponsor = !state.isSponsor;
+        sponsorToggle?.classList.toggle('active', state.isSponsor);
+        sponsorToggle?.setAttribute('aria-checked', String(state.isSponsor));
+        sponsorCollapse?.classList.toggle('open', state.isSponsor);
+      };
+      sponsorToggle?.addEventListener('click', toggleSponsor);
+      sponsorToggle?.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           toggleSponsor();
         }
       });
-      els.advancedToggleBtn.addEventListener('click', toggleAdvanced);
-      els.researchToggle.addEventListener('click', () => toggleResearchCard());
-      els.briefAnalysisToggle.addEventListener('click', () => toggleBriefAnalysisCard());
 
-      // 業配檔案上傳事件（點擊與拖曳）
-      els.dropZone.addEventListener('click', () => els.briefFileInput.click());
-      els.briefFileInput.addEventListener('change', (e) => handleBriefFiles(e.target.files));
-      els.dropZone.addEventListener('dragover', (e) => {
+      // 業配檔案上傳與拖曳
+      const dropzone = document.getElementById('uploadDropzone');
+      const fileInput = document.getElementById('sponsorFileInput');
+      dropzone?.addEventListener('click', () => fileInput?.click());
+      fileInput?.addEventListener('change', (e) => {
+        handleFilesSelected(e.target.files);
+        e.target.value = '';
+      });
+      dropzone?.addEventListener('dragover', (e) => {
         e.preventDefault();
-        els.dropZone.classList.add('border-latte', 'bg-milkTea/40');
+        dropzone.classList.add('bg-milkTea/50');
       });
-      els.dropZone.addEventListener('dragleave', () => {
-        els.dropZone.classList.remove('border-latte', 'bg-milkTea/40');
+      dropzone?.addEventListener('dragleave', () => {
+        dropzone.classList.remove('bg-milkTea/50');
       });
-      els.dropZone.addEventListener('drop', (e) => {
+      dropzone?.addEventListener('drop', (e) => {
         e.preventDefault();
-        els.dropZone.classList.remove('border-latte', 'bg-milkTea/40');
-        handleBriefFiles(e.dataTransfer.files);
+        dropzone.classList.remove('bg-milkTea/50');
+        handleFilesSelected(e.dataTransfer.files);
       });
 
-      // 生成與微調事件
-      els.generateBtn.addEventListener('click', handleGenerate);
-      els.copyLatestBtn.addEventListener('click', () => copyTextToClipboard(state.latestAiMarkdown));
-      els.resetChatBtn.addEventListener('click', () => {
-        state.conversationHistory = [];
-        state.latestAiMarkdown = '';
-        els.chatThread.innerHTML = '';
-        els.researchCard.classList.add('hidden');
-        els.researchContent.innerHTML = '';
-        els.researchSources.innerHTML = '';
-        els.researchSources.classList.add('hidden');
-        els.briefAnalysisCard.classList.add('hidden');
-        els.briefAnalysisContent.innerHTML = '';
-        els.resultArea.classList.add('hidden');
-        els.refinePanel.classList.add('hidden');
-        updateUsedModelBadge('');
-        showToast('已清空目前結果');
+      // 階段 1 與階段 2 收合卡片控制
+      const bindCollapse = (btnId, contentId, arrowId) => {
+        const btn = document.getElementById(btnId);
+        const content = document.getElementById(contentId);
+        const arrow = document.getElementById(arrowId);
+        btn?.addEventListener('click', () => {
+          const isOpen = content?.classList.toggle('open');
+          if (arrow) arrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      };
+      bindCollapse('stage1ToggleBtn', 'stage1Collapse', 'stage1Arrow');
+      bindCollapse('stage2ToggleBtn', 'stage2Collapse', 'stage2Arrow');
+
+      // 主生成按鈕
+      document.getElementById('generateBtn')?.addEventListener('click', runThreeStageWorkflow);
+
+      // 動態「一題一欄」送出按鈕
+      document.getElementById('submitAnswersBtn')?.addEventListener('click', () => {
+        const answers = [];
+        state.pendingQuestions.forEach((q, idx) => {
+          const val = (document.getElementById(`dynQ_${idx}`)?.value || '').trim();
+          answers.push(`Q${idx + 1}（${q}）：${val || '（這題先略過／待確認）'}`);
+        });
+        const combined = `以下是我針對你剛剛問題的真實回覆：\n${answers.join('\n')}\n\n請根據這些真實體驗與前面分析的資料，直接為我產出完整版內容（不要再反問，若要寫 Reels 務必包含「### 純口說稿」與「### 另外 3 個開頭鉤子備選」）。`;
+        sendConversationTurn(combined, '✨ 收到你的真實體驗！正在產出完整腳本與脆文...');
       });
 
-      els.quickRefineBtns.forEach((btn) => {
+      // 略過追問直接出稿
+      document.getElementById('skipQuestionsBtn')?.addEventListener('click', () => {
+        const skipMsg = '我先略過追問，請直接依照階段 1 網路搜尋到的商品／店家資料與我的語氣先出一版完整內容（若有缺的個人細節或價格就標「待確認」），不要再反問，若要寫 Reels 務必包含「### 純口說稿」與「### 另外 3 個開頭鉤子備選」。';
+        sendConversationTurn(skipMsg, '⚡ 正在依網路調研資料直接為你出稿...');
+      });
+
+      // 快速微調按鈕
+      document.querySelectorAll('.quick-tweak-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          handleFollowUp(btn.dataset.prompt);
+          const prompt = btn.getAttribute('data-prompt');
+          if (prompt) sendConversationTurn(prompt, '✨ 正在依你的微調要求重新撰寫...');
         });
       });
 
-      els.sendFollowUpBtn.addEventListener('click', () => {
-        handleFollowUp(els.followUpInput.value);
+      // 自由追問送出
+      const followUpInput = document.getElementById('followUpInput');
+      document.getElementById('sendFollowUpBtn')?.addEventListener('click', () => {
+        const txt = (followUpInput?.value || '').trim();
+        if (!txt) {
+          showToast('請輸入修改要求或補充內容');
+          return;
+        }
+        followUpInput.value = '';
+        sendConversationTurn(txt);
       });
 
-      els.followUpInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          handleFollowUp(els.followUpInput.value);
+      // 複製與清空結果
+      document.getElementById('copyResultBtn')?.addEventListener('click', () => {
+        if (state.lastRawOutput) copyTextToClipboard(state.lastRawOutput);
+      });
+      document.getElementById('copyVoiceoverBtn')?.addEventListener('click', () => {
+        if (state.lastVoiceoverText) {
+          copyTextToClipboard(state.lastVoiceoverText);
+        } else {
+          showToast('目前沒有可複製的口說稿');
         }
       });
-    }
+      document.getElementById('clearResultBtn')?.addEventListener('click', () => {
+        state.conversationHistory = [];
+        state.lastRawOutput = '';
+        state.lastVoiceoverText = '';
+        state.pendingQuestions = [];
+        document.getElementById('workflowStepper')?.classList.add('hidden');
+        document.getElementById('stage1Card')?.classList.add('hidden');
+        document.getElementById('stage2Card')?.classList.add('hidden');
+        document.getElementById('resultCard')?.classList.add('hidden');
+        document.getElementById('voiceoverCard')?.classList.add('hidden');
+        document.getElementById('dynamicQuestionsCard')?.classList.add('hidden');
+        document.getElementById('followUpCard')?.classList.add('hidden');
+        showToast('已清空目前結果');
+      });
 
-    // =========================================================================
-    // 12. 動態生成手機主畫面專屬圖示（暖奶咖色「KOL」高解析度 PNG）
-    // =========================================================================
-    function setupAppIcons() {
-      try {
-        const size = 512;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+      // API Modal 事件
+      document.getElementById('openApiModalBtn')?.addEventListener('click', openApiModal);
+      document.getElementById('closeApiModalBtn')?.addEventListener('click', closeApiModal);
+      document.getElementById('apiModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'apiModal') closeApiModal();
+      });
+      document.getElementById('modelSelect')?.addEventListener('change', (e) => {
+        document.getElementById('customModelInput')?.classList.toggle('hidden', e.target.value !== 'custom');
+      });
+      document.getElementById('detectModelsBtn')?.addEventListener('click', detectAvailableModels);
+      document.getElementById('saveApiBtn')?.addEventListener('click', () => {
+        const keyVal = (document.getElementById('apiKeyInput')?.value || '').trim();
+        const modelVal = document.getElementById('modelSelect')?.value || 'gemini-2.5-flash';
+        const customVal = (document.getElementById('customModelInput')?.value || '').trim();
 
-        // 暖奶咖色漸層背景
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#D4B598');
-        grad.addColorStop(0.55, '#B88E6A');
-        grad.addColorStop(1, '#966B4B');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, size, size);
+        if (!keyVal) {
+          showToast('請輸入 Gemini API Key');
+          return;
+        }
+        if (modelVal === 'custom' && !customVal) {
+          showToast('請輸入自訂模型 ID');
+          return;
+        }
 
-        // 細緻內框裝飾線
-        const pad = 34;
-        const radius = 84;
-        ctx.strokeStyle = 'rgba(250, 246, 241, 0.38)';
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(pad + radius, pad);
-        ctx.arcTo(size - pad, pad, size - pad, size - pad, radius);
-        ctx.arcTo(size - pad, size - pad, pad, size - pad, radius);
-        ctx.arcTo(pad, size - pad, pad, pad, radius);
-        ctx.arcTo(pad, pad, size - pad, pad, radius);
-        ctx.closePath();
-        ctx.stroke();
-
-        // 主文字「KOL」（純粹置中）
-        ctx.fillStyle = '#FAF6F1';
-        ctx.font = '800 176px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(60, 47, 40, 0.22)';
-        ctx.shadowBlur = 16;
-        ctx.shadowOffsetY = 6;
-        ctx.fillText('KOL', size / 2, size / 2 + 6);
-
-        const pngDataUrl = canvas.toDataURL('image/png');
-
-        // 綁定至 Favicon 與 iOS Apple Touch Icon
-        const faviconEl = document.getElementById('faviconLink');
-        const appleIconEl = document.getElementById('appleTouchIconLink');
-        if (faviconEl) faviconEl.href = pngDataUrl;
-        if (appleIconEl) appleIconEl.href = pngDataUrl;
-
-        // 動態產生 Web App Manifest（供 Android Chrome 加入主畫面使用）
-        const manifest = {
-          name: '自媒體創作工具',
-          short_name: '自媒體工具',
-          start_url: window.location.href,
-          display: 'standalone',
-          background_color: '#FAF6F1',
-          theme_color: '#FAF6F1',
-          icons: [
-            {
-              src: pngDataUrl,
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any maskable',
-            },
-          ],
-        };
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestEl = document.getElementById('manifestLink');
-        if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
-      } catch (err) {
-        // 圖示生成失敗時靜默略過，不影響主功能
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      setupAppIcons();
-      cacheElements();
-      bindEvents();
-      updateApiStatusUI();
+        localStorage.setItem(STORAGE_KEY_API, keyVal);
+        localStorage.setItem(STORAGE_KEY_MODEL, modelVal);
+        if (modelVal === 'custom') {
+          localStorage.setItem(STORAGE_KEY_CUSTOM_MODEL, customVal);
+        }
+        updateApiStatusUI();
+        closeApiModal();
+        showToast('✅ API 設定已儲存');
+      });
+      document.getElementById('clearApiBtn')?.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY_API);
+        const keyInput = document.getElementById('apiKeyInput');
+        if (keyInput) keyInput.value = '';
+        updateApiStatusUI();
+        showToast('已清除本機儲存的 API 金鑰');
+      });
     });
   </script>
 </body>
